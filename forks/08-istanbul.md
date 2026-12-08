@@ -6,7 +6,7 @@
 
 ## In plain words
 
-Prices of some EVM actions went up. Old contracts cannot be edited, so a few that had only just enough gas to work suddenly stopped working.
+Prices of some EVM actions went up. Deployed bytecode generally cannot be edited in place, so a few contracts that had only just enough gas to work suddenly stopped working. Upgradeable proxy designs may be able to change their implementation, but that does not alter the gas rules of the network.
 
 The lesson: **never assume gas prices stay the same.**
 
