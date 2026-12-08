@@ -1,45 +1,56 @@
 # What is a hard fork?
 
-A **hard fork** changes the protocol rules in a way that old software cannot follow. Node operators must upgrade before the activation point, or their nodes end up on a different chain.
+A **hard fork** changes the protocol rules in a way that older client software does not follow. Node operators need compatible client versions before activation. A node that stays on the old rules may continue on a different chain rather than following the upgraded network.
 
-A **soft fork** only tightens the rules, so old nodes still accept new blocks.
+A **soft fork** tightens the rules. Blocks that follow the new, stricter rules can still be accepted by older nodes, although those nodes do not enforce the new restrictions themselves.
 
 ## Planned upgrade vs. chain split
 
-Most Ethereum hard forks are planned upgrades: everyone moves together and no new coin appears. The exception is the [DAO Fork](../forks/03-dao-fork.md), where part of the community stayed on the old chain, now Ethereum Classic.
+Most Ethereum hard forks are coordinated network upgrades: client teams implement the agreed rules and node operators update their software. A planned upgrade does not automatically create a new coin.
 
-## Two layers, two names
+The [DAO Fork](../forks/03-dao-fork.md) was an exceptional and contentious case. The chain that accepted the state change continued as Ethereum; the community that rejected it continued the original chain, now known as Ethereum Classic.
 
-| Layer | Does | Naming | Example |
-|-------|------|--------|---------|
-| Execution (EL) | Transactions, EVM, state | Devcon host cities | Cancun |
-| Consensus (CL) | Proof of Stake | Stars | Deneb |
+## Two protocol layers, two naming systems
 
-Combined names join both: Cancun + Deneb = **Dencun**.
+| Layer | Main responsibility | Naming convention | Example |
+|---|---|---|---|
+| Execution Layer (EL) | Transactions, EVM execution and state | Devcon / Devconnect host cities | Amsterdam |
+| Consensus Layer (CL) | Proof of Stake and validator consensus | Stars | Gloas |
 
-As a contract developer, you mostly care about the execution layer.
+A combined upgrade name joins the EL and CL names. For example, Cancun + Deneb = **Dencun**, and Amsterdam + Gloas = **Glamsterdam**.
 
-## How a change gets in
+Smart-contract developers usually focus on execution-layer changes, but consensus-layer upgrades can still affect the data and interfaces exposed to contracts.
 
-1. Someone writes an **EIP** (Ethereum Improvement Proposal).
-2. It is **Proposed**, then **Considered**, then **Scheduled for Inclusion** in a fork.
-3. Client teams test it on development networks.
-4. It activates on public testnets (for example Sepolia, Hoodi).
-5. It activates on mainnet.
+## How an EIP becomes part of a network upgrade
 
-Until step 5, details and dates can change.
+An EIP's general status (such as Draft or Final) is different from its inclusion status in a particular network upgrade.
+
+The network-upgrade planning process defined by [EIP-7723](https://eips.ethereum.org/EIPS/eip-7723) uses these stages:
+
+1. **Proposed for Inclusion** — someone proposes the EIP for a specific upgrade.
+2. **Considered for Inclusion** — client developers are evaluating whether to include it; this is not a commitment to ship it.
+3. **Scheduled for Inclusion** — client teams have a strong intent to include it, and the specification and implementation are considered mature enough. It can still be removed if problems arise.
+4. **Declined for Inclusion** — the EIP will not be part of that particular upgrade.
+5. **Included** — the upgrade has activated and the EIP was included.
+
+Client teams test changes on upgrade devnets and public testnets before mainnet activation. A testnet activation is not the same as mainnet activation.
 
 ## Activation triggers
 
-- Before The Merge: a **block number**.
-- The Merge itself: **total difficulty**.
-- After The Merge: a **timestamp** on the execution layer.
+- Before The Merge, execution-layer upgrades generally activated at a specified **block number**.
+- The Merge transition was triggered by **Terminal Total Difficulty (TTD)**.
+- After The Merge, execution-layer upgrades generally use a **timestamp**.
 
-## Why it matters to you
+Always check the specific upgrade's activation announcement; the trigger and schedule are part of that upgrade's configuration.
 
-Deployed bytecode does not change, but the rules that run it can. A fork can change gas costs, opcode behavior, or assumptions your code relies on.
+## Why it matters to contract developers
+
+Deployed bytecode does not change just because the network upgrades. However, the protocol rules that execute it can change. A fork may alter gas costs, add or change opcodes and precompiles, change transaction or receipt behavior, or invalidate assumptions made by existing code.
+
+When targeting multiple chains, check each chain's actual fork schedule rather than assuming that every EVM-compatible network has the same rules.
 
 ## Sources
 
-- [ethereum.org: history of forks](https://ethereum.org/history)
-- [EIP-6953: Network upgrade activation triggers](https://eips.ethereum.org/EIPS/eip-6953)
+- [Ethereum fork timeline](https://ethereum.org/ethereum-forks/)
+- [EIP-7723: Network Upgrade Inclusion Stages](https://eips.ethereum.org/EIPS/eip-7723)
+- [EIP-3675: Upgrade consensus to Proof-of-Stake](https://eips.ethereum.org/EIPS/eip-3675)

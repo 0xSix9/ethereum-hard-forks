@@ -2,12 +2,14 @@
 
 | Date | Block | EIPs |
 |------|-------|------|
-| 2016-10-18 | 2,463,000 | [150](https://eips.ethereum.org/EIPS/eip-150) |
+| 2016-10-18 | 2,463,000 | [EIP-150](https://eips.ethereum.org/EIPS/eip-150) |
 
 ## Why it happened
-Attackers spammed the network with operations that were cheap in gas but slow for nodes.
+
+Attackers were stressing the network with operations that were cheap in gas but expensive for nodes to execute.
 
 ## Changes
+
 | Operation | Before | After |
 |-----------|--------|-------|
 | `SLOAD` | 50 | 200 |
@@ -15,29 +17,40 @@ Attackers spammed the network with operations that were cheap in gas but slow fo
 | `BALANCE` | 20 | 400 |
 | `EXTCODESIZE` | 20 | 700 |
 
-It also added the **63/64 rule**: a call can forward at most 63/64 of the remaining gas.
+It also introduced the **63/64 rule**. After the call's upfront costs are accounted for, a call can receive at most all but one sixty-fourth of the caller's remaining gas. The caller therefore retains at least one sixty-fourth.
 
 ## What this means in code
+
+A requested gas amount is not always the amount the child call receives. EIP-150 caps the forwarded amount, even when a caller explicitly supplies a gas value.
 
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.20;
 
 contract Relayer {
-    // A relayer controls how much gas it sends. Without this check it can
-    // make the inner call fail while the outer transaction still succeeds.
-    function relay(address target, bytes calldata data, uint256 minGas) external {
-        require(gasleft() >= (minGas * 64) / 63 + 40_000, "not enough gas");
-        (bool ok, ) = target.call{gas: minGas}(data);
-        ok; // record the result; do not revert if replay protection depends on it
+    event CallResult(address indexed target, bool success);
+
+    function relay(address target, bytes calldata data, uint256 requestedGas)
+        external
+        returns (bool success, bytes memory returnData)
+    {
+        // EIP-150 may cap the forwarded gas below requestedGas.
+        // A failed child call returns success = false; the parent can still continue.
+        (success, returnData) = target.call{gas: requestedGas}(data);
+        emit CallResult(target, success);
     }
 }
 ```
 
-The `40_000` margin is illustrative. Gas repricing (see [Glamsterdam](16-glamsterdam.md)) can make fixed margins wrong.
+This is an illustration of call-gas behavior, not a production relayer. A real relayer also needs an explicit policy for failed calls, access control where appropriate, and replay protection for signed requests.
 
 ## Security
-**Gas griefing**: always think about what happens if a subcall runs out of gas but the caller continues.
+
+**Gas griefing:** decide what the parent contract should do if a subcall runs out of gas or returns failure. Do not silently treat an unsuccessful call as a successful operation.
+
+## Sources
+
+- [EIP-150: Gas cost changes for IO-heavy operations](https://eips.ethereum.org/EIPS/eip-150)
 
 ---
 [← DAO Fork](03-dao-fork.md) · [Overview](../README.md) · [Next →](05-spurious-dragon.md)

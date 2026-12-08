@@ -1,61 +1,86 @@
 # Glamsterdam (Amsterdam + Gloas)
 
-> **Status on 2026-12-08: not on mainnet yet.** Scope, numbers and dates can still change.
+> **Status reviewed on 2026-12-08: testnet upgrade; not activated on mainnet.** EIPs and dates can still change before mainnet activation.
 
-| Network | Date | State |
-|---------|------|-------|
+| Network | Date (UTC) | State |
+|---------|------------|-------|
 | Sepolia | 2026-10-06 | Active |
-| Hoodi | 2026-12-15 | Scheduled (postponed from 2026-10-26) |
-| Mainnet | 2027-01-26 | Provisional target, depends on Hoodi |
+| Hoodi | 2026-12-15 19:12:24 | Scheduled |
+| Mainnet | TBD | No activation date announced |
+
+The Hoodi schedule above follows the Ethereum Foundation announcement of 2026-12-01. It supersedes the earlier Hoodi schedule that was postponed in October.
 
 ## Headline features
-- [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732): proposer-builder separation built into the protocol
-- [EIP-7928](https://eips.ethereum.org/EIPS/eip-7928): block-level access lists, enabling parallel work
 
-## What affects your contracts
+- [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732): enshrined proposer-builder separation (ePBS).
+- [EIP-7928](https://eips.ethereum.org/EIPS/eip-7928): block-level access lists (BALs), which expose block-wide account and storage access information and support parallel state work.
 
-### Gas repricing (test this first)
-[EIP-8037](https://eips.ethereum.org/EIPS/eip-8037) and [EIP-8038](https://eips.ethereum.org/EIPS/eip-8038):
+## Changes most relevant to application developers
 
-| Operation | Before | After |
-|-----------|--------|-------|
-| New storage slot (state part) | 20,000 | 97,920 |
-| Deployed code, per byte | 200 | 1,530 |
-| First account access | 2,600 | 3,000 |
+The EIPs below are scheduled for Glamsterdam inclusion in the current upgrade meta. A scheduled EIP is not the same as an activated mainnet feature.
 
-- State creation is metered with a separate **state gas reservoir**. `gasleft()` reports execution gas only.
-- At risk: hardcoded gas amounts, fixed gas reserves, and logic that measures cost with two `gasleft()` calls.
+| EIP | Scheduled change | Developer impact |
+|-----|------------------|------------------|
+| [2780](https://eips.ethereum.org/EIPS/eip-2780) | Resource-based intrinsic transaction gas | Transaction gas requirements are more resource-sensitive; do not hardcode a universal transfer estimate. |
+| [7708](https://eips.ethereum.org/EIPS/eip-7708) | ETH transfers emit a `Transfer` log from `0xfffffffffffffffffffffffffffffffffffffffe` | Indexers should recognize protocol-level ETH transfer logs and check the emitting address rather than treating every `Transfer` log as an ERC-20 event. |
+| [7778](https://eips.ethereum.org/EIPS/eip-7778) | Block gas accounting no longer subtracts transaction refunds | Block-level gas accounting changes; applications should rely on current client/RPC estimates, not assumptions about block gas accounting. |
+| [7843](https://eips.ethereum.org/EIPS/eip-7843) | `SLOTNUM` opcode | Contracts can read the consensus-layer slot number through the execution layer. |
+| [7954](https://eips.ethereum.org/EIPS/eip-7954) | Maximum runtime code size 64 KiB; initcode size 128 KiB | Larger deployments become possible after activation; tooling and deployment assumptions may need updates. |
+| [7976](https://eips.ethereum.org/EIPS/eip-7976), [7981](https://eips.ethereum.org/EIPS/eip-7981) | Calldata floor and access-list costs increase | Re-estimate transactions and review access-list assumptions. |
+| [7997](https://eips.ethereum.org/EIPS/eip-7997) | Deterministic deployment factory becomes part of the protocol | Deployment tooling can use the protocol factory once supported by the target network. |
+| [8024](https://eips.ethereum.org/EIPS/eip-8024) | `DUPN`, `SWAPN`, `EXCHANGE` stack instructions | Primarily relevant to compiler and low-level EVM tooling. |
+| [8246](https://eips.ethereum.org/EIPS/eip-8246) | Removes remaining edge cases in which `SELFDESTRUCT` burns ETH | Does not restore the old deletion behavior; EIP-6780's restrictions remain. |
 
-### Other changes
+Consensus-data and validator/client changes also form part of Glamsterdam. See [EIP-7773](https://eips.ethereum.org/EIPS/eip-7773) for the full scheduled EIP list.
 
-| EIP | Change |
-|-----|--------|
-| [2780](https://eips.ethereum.org/EIPS/eip-2780) | New transaction base costs. Sending ETH to a **new** account costs far more than 21,000: always estimate gas |
-| [7708](https://eips.ethereum.org/EIPS/eip-7708) | ETH transfers emit `Transfer` logs from `0xfffffffffffffffffffffffffffffffffffffffe`. Indexers must check the log address |
-| [7954](https://eips.ethereum.org/EIPS/eip-7954) | Code limit 64 KiB, initcode limit 128 KiB |
-| [8024](https://eips.ethereum.org/EIPS/eip-8024) | `DUPN`, `SWAPN`, `EXCHANGE` (deeper stack access) |
-| [7843](https://eips.ethereum.org/EIPS/eip-7843) | `SLOTNUM` opcode |
-| [7976](https://eips.ethereum.org/EIPS/eip-7976), [7981](https://eips.ethereum.org/EIPS/eip-7981) | Higher calldata floor and access list costs |
-| [7778](https://eips.ethereum.org/EIPS/eip-7778) | Block gas accounting no longer subtracts refunds |
-| [7997](https://eips.ethereum.org/EIPS/eip-7997) | Deterministic deployment factory becomes part of the protocol |
-| [8246](https://eips.ethereum.org/EIPS/eip-8246) | `SELFDESTRUCT` no longer burns ETH |
+## State-gas and execution-gas repricing
+
+[EIP-8037](https://eips.ethereum.org/EIPS/eip-8037) introduces separate state-gas metering for state creation. [EIP-8038](https://eips.ethereum.org/EIPS/eip-8038) updates state-access costs.
+
+These are two gas dimensions, so the new state-gas values should not be read as a simple replacement for the old execution-gas numbers.
+
+| Operation | Existing cost | Proposed Glamsterdam accounting |
+|-----------|---------------|---------------------------------|
+| Set a previously empty storage slot | 20,000 execution gas | 97,920 state gas |
+| Create a new account | 25,000 execution gas | 183,600 state gas |
+| Deposit deployed code | 200 execution gas per byte | 1,530 state gas per byte, plus 6 execution gas per 32-byte word for hashing |
+| First access to an account | 2,600 execution gas | 3,000 execution gas |
+
+The values above describe the current EIP proposals and can change before activation.
+
+### Important: `gasleft()` is no longer a complete gas meter
+
+Under EIP-8037:
+
+- The `GAS` opcode and Solidity's `gasleft()` expose execution gas, not the separate state-gas reservoir.
+- State-gas charges draw from the reservoir first and then from execution gas if the reservoir is exhausted.
+- Reverting or undoing state creation can refill state-gas. In some cases, this can make `gasleft()` increase between two reads.
+- Code that assumes the difference between two `gasleft()` readings is always a non-negative measure of total work can break. Bundlers and other systems that meter subcalls need to account for state-gas explicitly.
+
+This is especially relevant to relayers, smart-account infrastructure, paymasters and contracts that forward a fixed amount of gas.
 
 ## How to prepare
-1. Search your code for fixed gas values: `{gas:`, `gasleft()`, `.transfer(`, `.send(`.
-2. Run your tests and deployment scripts on Sepolia, where the upgrade is active.
-3. Re-estimate gas in your frontend and bots instead of using constants.
-4. In indexers, filter `Transfer` logs by token address.
+
+1. Search for fixed gas amounts in low-level calls, such as `{gas: ...}`.
+2. Review code that uses `gasleft()` to meter work, reserve gas or calculate reimbursements.
+3. Re-test gas-sensitive paths on Sepolia and, after its scheduled activation, Hoodi.
+4. Re-estimate gas in frontends, scripts and bots rather than relying on constants.
+5. Update indexers to recognize the protocol-level ETH transfer log and its special emitting address.
 
 ```solidity
-// Risky after repricing: a constant that was "enough" before
+// Fragile: a fixed forwarded-gas assumption may no longer be sufficient.
 (bool ok, ) = target.call{gas: 50_000}(data);
 ```
 
+The example is illustrative: the risk depends on the target call, its state accesses and the available gas dimensions.
+
 ## Sources
-- [EF blog: Hoodi reschedule](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)
-- [Chainstack: Glamsterdam notes](https://docs.chainstack.com/docs/ethereum-glamsterdam-upgrade)
-- [ChainSecurity: gas changes](https://www.chainsecurity.com/blog/glamsterdam-gas/)
-- [EIP-7773: Glamsterdam meta](https://eips.ethereum.org/EIPS/eip-7773)
+
+- [Ethereum Foundation: Glamsterdam Hoodi Testnet Reschedule (2026-12-01)](https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule)
+- [EIP-7773: Glamsterdam upgrade meta](https://eips.ethereum.org/EIPS/eip-7773)
+- [EIP-8037: State Creation Gas Cost Increase](https://eips.ethereum.org/EIPS/eip-8037)
+- [EIP-8038: State-Access Gas Cost Update](https://eips.ethereum.org/EIPS/eip-8038)
+- [EIP-7954: Increase Maximum Contract Size](https://eips.ethereum.org/EIPS/eip-7954)
 
 ---
 [← Fusaka](15-osaka.md) · [Overview](../README.md) · [Next →](17-hegota.md)

@@ -5,27 +5,30 @@
 | 2024-03-13 | 19,426,587 | [EIP-7569](https://eips.ethereum.org/EIPS/eip-7569) |
 
 ## Why it happened
-Make rollups much cheaper by giving them a separate data space (blobs).
+
+Dencun introduced blob transactions to reduce data-availability costs for rollups, alongside EVM and consensus-layer changes.
 
 ## Changes
+
 | EIP | Change |
 |-----|--------|
-| [4844](https://eips.ethereum.org/EIPS/eip-4844) | Blob transactions, `BLOBHASH`, point evaluation precompile. The EVM cannot read blob contents |
-| [7516](https://eips.ethereum.org/EIPS/eip-7516) | `BLOBBASEFEE` |
-| [1153](https://eips.ethereum.org/EIPS/eip-1153) | `TSTORE` / `TLOAD`, 100 gas each |
-| [5656](https://eips.ethereum.org/EIPS/eip-5656) | `MCOPY` memory copy |
-| [4788](https://eips.ethereum.org/EIPS/eip-4788) | Beacon block roots readable on-chain |
-| [6780](https://eips.ethereum.org/EIPS/eip-6780) | `SELFDESTRUCT` only deletes a contract created in the same transaction |
-| 7044, 7045, 7514 | Consensus layer |
+| [4844](https://eips.ethereum.org/EIPS/eip-4844) | Blob transactions, `BLOBHASH` and the point-evaluation precompile. Contracts cannot read blob contents directly. |
+| [7516](https://eips.ethereum.org/EIPS/eip-7516) | `BLOBBASEFEE` opcode |
+| [1153](https://eips.ethereum.org/EIPS/eip-1153) | `TSTORE` / `TLOAD` transient-storage opcodes |
+| [5656](https://eips.ethereum.org/EIPS/eip-5656) | `MCOPY` memory-copy opcode |
+| [4788](https://eips.ethereum.org/EIPS/eip-4788) | Beacon block roots exposed through a system contract |
+| [6780](https://eips.ethereum.org/EIPS/eip-6780) | Changes `SELFDESTRUCT`: older contracts are no longer deleted; same-transaction creations retain the old deletion behavior |
+| 7044, 7045, 7514 | Consensus-layer changes |
 
 ## Transient reentrancy guard
+
+Transient storage lasts for the transaction and is cleared at the end of it. It can be useful for transaction-scoped locks without a persistent storage write.
 
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 abstract contract TransientGuard {
-    // any fixed, collision-free slot
     bytes32 private constant SLOT = keccak256("transient.reentrancy.guard");
 
     error Reentrancy();
@@ -37,15 +40,22 @@ abstract contract TransientGuard {
         if (locked != 0) revert Reentrancy();
         assembly { tstore(slot, 1) }
         _;
-        assembly { tstore(slot, 0) }   // clear: it lasts the whole transaction
+        assembly { tstore(slot, 0) }
     }
 }
 ```
 
-## Security
-- Not clearing transient storage can break a second call in the same transaction (batching, account abstraction).
-- `TSTORE` is cheap enough to fit inside 2,300 gas, so old "`transfer` prevents reentrancy" reasoning is unsafe.
-- `SELFDESTRUCT`-based redeploy patterns no longer work.
+## Security and compatibility
+
+- Transient storage is shared across calls to the same contract during one transaction. Leaving a lock set can block a later, otherwise valid call in the same transaction (for example, in a batch). Clear it when the guarded section completes.
+- `TSTORE` is cheap enough to execute within the 2,300-gas stipend. Therefore, the old assumption that `transfer` prevents reentrancy is unsafe.
+- After EIP-6780, `SELFDESTRUCT` does not delete code or storage for a contract that existed before the current transaction. The old cross-transaction `CREATE2` destroy-and-redeploy upgrade pattern no longer works. A contract created and self-destructed in the same transaction retains the earlier behavior.
+
+## Sources
+
+- [EIP-1153: Transient storage opcodes](https://eips.ethereum.org/EIPS/eip-1153)
+- [EIP-6780: SELFDESTRUCT only in same transaction](https://eips.ethereum.org/EIPS/eip-6780)
+- [EIP-4844: Shard Blob Transactions](https://eips.ethereum.org/EIPS/eip-4844)
 
 ---
 [← Shapella](12-shanghai.md) · [Overview](../README.md) · [Next →](14-prague.md)
