@@ -8,7 +8,9 @@
 
 Think of Ethereum as one shared computer that thousands of people run together. Frontier is the day it was switched on.
 
-You can put a small program on it, called a **smart contract**. Anyone can use it, and nobody can quietly change it. Each step the computer performs costs a fee called **gas**, so nobody can run a program forever for free.
+You can put a small program on it, called a **smart contract**. Its code is public, but the contract can still restrict who may call particular functions. The deployed code at an address cannot normally be edited in place; upgradeable designs such as proxies can route calls to different logic.
+
+The EVM measures the work a transaction performs in **gas**. The sender pays a transaction fee based on the gas used and its effective gas price. A read-only query can be simulated without submitting an on-chain transaction.
 
 ## Why it happened
 
