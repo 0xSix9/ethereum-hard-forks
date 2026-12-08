@@ -6,39 +6,36 @@ It is **not** the Solidity compiler version and it does not upgrade the destinat
 
 ## Compiler target status depends on the compiler release
 
-The status of an old EVM target is version-specific. These references were checked on 2026-12-08:
+This status comparison was checked on 2026-12-08 against two versioned documentation sets:
 
-- The Solidity `latest` compiler guide identifies itself as **0.8.37-develop** and marks the older targets below as **support deprecated**.
-- The Solidity **0.9.0-develop** breaking-changes page says `homestead`, `tangerineWhistle`, `spuriousDragon` and `byzantium` are no longer supported; the CLI and Standard JSON interfaces reject them.
-- The 0.9.0-develop compiler target list still includes `constantinople` through `berlin`.
+- The Solidity **0.8.37-develop** compiler guide marks the older targets through `berlin` as **support deprecated**.
+- The current `latest` compiler guide identifies itself as **0.9.0-develop**. In that guide, `homestead`, `tangerineWhistle`, `spuriousDragon` and `byzantium` are **support dropped**; `constantinople` through `berlin` remain listed but are **support deprecated**.
 
-So do not describe these statuses as universal across compiler versions. Always check the documentation for the exact `solc` release pinned by your project.
+These are development documentation branches, not a promise that every released compiler has the same behavior. Always check the documentation for the exact `solc` version pinned by your project.
 
-| `evmVersion` | Solidity 0.8.37-develop guide | Solidity 0.9.0-develop |
+| `evmVersion` | Solidity 0.8.37-develop docs | Solidity 0.9.0-develop docs |
 |---|---|---|
-| `homestead` | Support deprecated | Removed; compiler rejects it |
-| `tangerineWhistle` | Support deprecated | Removed; compiler rejects it |
-| `spuriousDragon` | Support deprecated | Removed; compiler rejects it |
-| `byzantium` | Support deprecated | Removed; compiler rejects it |
-| `constantinople` | Support deprecated | Still listed as a target |
-| `petersburg` | Support deprecated | Still listed as a target |
-| `istanbul` | Support deprecated | Still listed as a target |
-| `berlin` | Support deprecated | Still listed as a target |
-| `london` | Listed | Listed |
-| `paris` | Listed | Listed |
-| `shanghai` | Listed | Listed |
-| `cancun` | Listed | Listed |
-| `prague` | Listed | Listed |
+| `homestead` | Support deprecated | Support dropped; compiler rejects it |
+| `tangerineWhistle` | Support deprecated | Support dropped; compiler rejects it |
+| `spuriousDragon` | Support deprecated | Support dropped; compiler rejects it |
+| `byzantium` | Support deprecated | Support dropped; compiler rejects it |
+| `constantinople` | Support deprecated | Support deprecated |
+| `petersburg` | Support deprecated | Support deprecated |
+| `istanbul` | Support deprecated | Support deprecated |
+| `berlin` | Support deprecated | Support deprecated |
+| `london` | Listed as a target | Listed as a target |
+| `paris` | Listed as a target | Listed as a target |
+| `shanghai` | Listed as a target | Listed as a target |
+| `cancun` | Listed as a target | Listed as a target |
+| `prague` | Listed as a target | Listed as a target |
 | `osaka` | Default | Default |
 | `amsterdam` | Experimental | Experimental |
 
-### What "support deprecated" means
+### What "support dropped" means
 
-In the 0.8.37-develop guide, a deprecated target is still listed by that compiler documentation, but is no longer recommended for new projects. This label does **not** mean the target has already been removed from that compiler.
+For Solidity 0.9.0-develop, the four oldest targets are no longer accepted by the compiler's command-line or JSON interfaces. This differs from a deprecated target, which remains listed by that compiler documentation but is no longer recommended for new projects.
 
-That differs from the 0.9.0-develop breaking change for the four oldest targets: they are removed from the compiler interfaces and rejected. For older projects, check the exact compiler version before changing or upgrading the toolchain.
-
-## Experimental targets
+### Experimental targets
 
 - `amsterdam` is experimental. Solidity exposes the beacon-chain slot number through `block.slotnum` or `slotnum()` in inline assembly.
 - Experimental targets and features are not stable production targets. Their behavior can change between compiler releases.
@@ -94,8 +91,9 @@ Pin the exact Solidity compiler release as well as the EVM target. The compiler 
 
 ## Sources
 
-- [Solidity: Setting the EVM Version to Target](https://docs.soliditylang.org/en/latest/using-the-compiler.html#setting-the-evm-version-to-target)
-- [Solidity 0.9.0 breaking changes](https://docs.soliditylang.org/en/latest/090-breaking-changes.html)
+- [Solidity 0.8.37-develop: Setting the EVM Version to Target](https://docs.soliditylang.org/en/v0.8.37/using-the-compiler.html#setting-the-evm-version-to-target)
+- [Solidity latest (0.9.0-develop): Setting the EVM Version to Target](https://docs.soliditylang.org/en/latest/using-the-compiler.html#setting-the-evm-version-to-target)
+- [Solidity 0.9.0 Breaking Changes](https://docs.soliditylang.org/en/latest/090-breaking-changes.html)
 - [Ethereum fork timeline](https://ethereum.org/ethereum-forks/)
 - [EIP-3855: PUSH0 instruction](https://eips.ethereum.org/EIPS/eip-3855)
 - [EIP-7939: Count leading zeros (CLZ) opcode](https://eips.ethereum.org/EIPS/eip-7939)
