@@ -29,13 +29,13 @@ The EIPs below are scheduled for Glamsterdam inclusion in the current upgrade me
 | [7976](https://eips.ethereum.org/EIPS/eip-7976), [7981](https://eips.ethereum.org/EIPS/eip-7981) | Calldata floor and access-list costs increase | Re-estimate transactions and review access-list assumptions. |
 | [7997](https://eips.ethereum.org/EIPS/eip-7997) | Deterministic deployment factory becomes part of the protocol | Deployment tooling can use the protocol factory once supported by the target network. |
 | [8024](https://eips.ethereum.org/EIPS/eip-8024) | `DUPN`, `SWAPN`, `EXCHANGE` stack instructions | Primarily relevant to compiler and low-level EVM tooling. |
-| [8246](https://eips.ethereum.org/EIPS/eip-8246) | Removes remaining edge cases in which `SELFDESTRUCT` burns ETH | Does not restore the old deletion behavior; EIP-6780's restrictions remain. |
+| [8246](https://eips.ethereum.org/EIPS/eip-8246) | Removes remaining edge cases in which `SELFDESTRUCT` burns ETH | Does not restore the old deletion behavior; EIP-6780's restrictions on older contracts remain. |
 
 Consensus-data and validator/client changes also form part of Glamsterdam. See [EIP-7773](https://eips.ethereum.org/EIPS/eip-7773) for the full scheduled EIP list.
 
 ## State-gas and execution-gas repricing
 
-[EIP-8037](https://eips.ethereum.org/EIPS/eip-8037) introduces separate state-gas metering for state creation. [EIP-8038](https://eips.ethereum.org/EIPS/eip-8038) updates state-access costs.
+[EIP-8037](https://eips.ethereum.org/EIPS/eip-8037) introduces separate state-gas metering for state creation. [EIP-8038](https://eips.ethereum.org/EIPS/eip-8038) updates state-access and write costs.
 
 These are two gas dimensions, so the new state-gas values should not be read as a simple replacement for the old execution-gas numbers.
 
@@ -43,8 +43,10 @@ These are two gas dimensions, so the new state-gas values should not be read as 
 |-----------|---------------|---------------------------------|
 | Set a previously empty storage slot | 20,000 execution gas | 97,920 state gas |
 | Create a new account | 25,000 execution gas | 183,600 state gas |
-| Deposit deployed code | 200 execution gas per byte | 1,530 state gas per byte, plus 6 execution gas per 32-byte word for hashing |
+| Deposit deployed code | 200 execution gas per byte | 1,530 state gas per byte |
 | First access to an account | 2,600 execution gas | 3,000 execution gas |
+
+EIP-8038 also introduces separate execution-gas write components: `STORAGE_WRITE` at 10,000 gas (net-metered when a slot is changed and later restored to its transaction-start value) and `ACCOUNT_WRITE` at 9,000 gas for relevant account writes. These are components of the overall operation cost, not flat total costs for every `SSTORE` or call. Cold storage access remains 2,100 gas and warm access remains 100 gas.
 
 The values above describe the current EIP proposals and can change before activation.
 
@@ -53,8 +55,9 @@ The values above describe the current EIP proposals and can change before activa
 Under EIP-8037:
 
 - The `GAS` opcode and Solidity's `gasleft()` expose execution gas, not the separate state-gas reservoir.
-- State-gas charges draw from the reservoir first. Once it is exhausted, additional state-gas charges draw from execution gas.
-- Reverting or undoing state creation can refill gas in last-in, first-out order. In some cases, this can make `gasleft()` increase between two reads.
+- State-gas charges draw from the reservoir first. Once the reservoir is exhausted, additional state-gas charges draw from execution gas.
+- Undoing a state creation during a surviving execution frame can refill the gas pools in last-in, first-out order. In some cases, this can make `gasleft()` increase between two reads.
+- If an entire call frame reverts or halts exceptionally, its state-gas accounting is restored to the frame's baseline. Do not model frame rollback as a simple credit to the caller.
 - Code that assumes the difference between two `gasleft()` readings is always a non-negative measure of total work can break. Bundlers and other systems that meter subcalls need to account for state-gas explicitly.
 
 This is especially relevant to relayers, smart-account infrastructure, paymasters and contracts that forward a fixed amount of gas.

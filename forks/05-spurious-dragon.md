@@ -5,16 +5,19 @@
 | 2016-11-22 | 2,675,000 | [155](https://eips.ethereum.org/EIPS/eip-155), [160](https://eips.ethereum.org/EIPS/eip-160), [161](https://eips.ethereum.org/EIPS/eip-161), [170](https://eips.ethereum.org/EIPS/eip-170) |
 
 ## Why it happened
+
 Second response to the spam attacks, plus replay problems between Ethereum and Ethereum Classic.
 
 ## Changes
-- **EIP-155**: transactions can sign the chain ID, so they cannot be replayed on another chain.
+
+- **EIP-155**: legacy transactions include the chain ID in their signature data, preventing replay across networks that use different chain IDs.
 - **EIP-160**: `EXP` costs more.
-- **EIP-161**: cleanup of empty accounts. New contracts start with nonce 1.
+- **EIP-161**: cleanup of empty accounts. Newly created contracts start with nonce 1.
 - **EIP-170**: runtime code is limited to **24,576 bytes**.
 
 ## Developer impact
-EIP-155 protects **transactions**, not your off-chain signed messages. Include the chain ID and contract address yourself (EIP-712):
+
+EIP-155 protects **transactions**, not arbitrary off-chain signed messages. For off-chain messages, bind the signature to a domain that includes the chain ID and verifying contract (for example, EIP-712), and use a nonce to prevent replay within that domain.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -34,6 +37,7 @@ contract Domain {
 ```
 
 ## Hitting the size limit?
+
 Move logic into external libraries, split contracts, use custom errors, or use proxies. Check with `forge build --sizes`.
 
 ## Key takeaways

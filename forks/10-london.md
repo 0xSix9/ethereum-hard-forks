@@ -5,18 +5,26 @@
 | 2021-08-05 | 12,965,000 | [1559](https://eips.ethereum.org/EIPS/eip-1559), [3198](https://eips.ethereum.org/EIPS/eip-3198), [3529](https://eips.ethereum.org/EIPS/eip-3529), [3541](https://eips.ethereum.org/EIPS/eip-3541), [3554](https://eips.ethereum.org/EIPS/eip-3554) |
 
 ## Why it happened
+
 The first-price gas auction made fees hard to predict.
 
 ## EIP-1559
-`fee paid per gas = base fee + priority fee`, capped by `maxFeePerGas`.
+
+For a valid transaction, the effective gas price is:
+
+`baseFeePerGas + min(maxPriorityFeePerGas, maxFeePerGas - baseFeePerGas)`
+
+The transaction must set `maxFeePerGas` at least as high as the block's base fee.
+
 - The **base fee** moves with demand and is burned.
-- The **priority fee** goes to the block producer.
+- The **effective priority fee** goes to the block producer.
 
 ## Other changes
+
 - **3198**: `BASEFEE` opcode (`block.basefee`).
-- **3529**: refunds capped at one fifth of gas used; no refund for `SELFDESTRUCT`. Gas tokens stopped making sense.
+- **3529**: refunds capped at one fifth of gas used; the `SELFDESTRUCT` refund was removed. Gas tokens stopped making sense.
 - **3541**: new code cannot start with `0xEF` (reserved).
-- **3554**: bomb delay.
+- **3554**: difficulty bomb delay.
 
 ## Example
 
@@ -35,9 +43,11 @@ contract KeeperGate {
 ```
 
 ## Frontend and backend
-Send `maxFeePerGas` and `maxPriorityFeePerGas` instead of a single `gasPrice`.
 
-## Glacier forks (bomb delay only)
+Wallets and transaction builders should set `maxFeePerGas` and `maxPriorityFeePerGas` based on current network conditions rather than assuming a single fixed `gasPrice`.
+
+## Glacier forks (difficulty bomb delays)
+
 | Fork | Date | Block | EIP |
 |------|------|-------|-----|
 | Arrow Glacier | 2021-12-09 | 13,773,000 | [4345](https://eips.ethereum.org/EIPS/eip-4345) |

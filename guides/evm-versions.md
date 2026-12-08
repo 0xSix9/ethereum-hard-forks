@@ -6,14 +6,18 @@ It is **not** the Solidity compiler version and it does not upgrade the destinat
 
 ## Current Solidity compiler targets
 
-The table below follows the current Solidity compiler documentation reviewed on 2026-12-08. Support status can differ between compiler releases, so check the documentation for the exact compiler version pinned by your project.
+This table follows the online Solidity compiler documentation (0.8.38-develop) as reviewed on 2026-12-08. A project's actual support depends on its pinned `solc` release, so check that release's documentation before changing the target.
 
-| `evmVersion` | Compiler status in current docs | Compiler-relevant change |
+| `evmVersion` | Support status in current docs | Compiler-relevant change |
 |---|---|---|
-| `constantinople` | Deprecated | `CREATE2`, `EXTCODEHASH`, `SHL`, `SHR`, `SAR` |
-| `petersburg` | Deprecated | Same compiler behavior as Constantinople |
-| `istanbul` | Deprecated | `CHAINID` and `SELFBALANCE` |
-| `berlin` | Deprecated | Cold/warm access gas schedule affects gas estimates and optimization |
+| `homestead` | Support deprecated | Oldest EVM target |
+| `tangerineWhistle` | Support deprecated | Higher account-access costs and the 63/64 call-gas rule |
+| `spuriousDragon` | Support deprecated | Higher `EXP` gas cost |
+| `byzantium` | Support deprecated | `REVERT`, `STATICCALL`, and return-data opcodes |
+| `constantinople` | Support deprecated | `CREATE2`, `EXTCODEHASH`, `SHL`, `SHR`, `SAR` |
+| `petersburg` | Support deprecated | Same compiler behavior as Constantinople |
+| `istanbul` | Support deprecated | `CHAINID` and `SELFBALANCE` |
+| `berlin` | Support deprecated | Cold/warm access gas schedule affects gas estimates and optimization |
 | `london` | Supported | `block.basefee` / `BASEFEE` |
 | `paris` | Supported | `block.prevrandao`; changes the semantics of the old `DIFFICULTY` value |
 | `shanghai` | Supported | `PUSH0` |
@@ -22,9 +26,9 @@ The table below follows the current Solidity compiler documentation reviewed on 
 | `osaka` | Default in current docs | `clz` built-in for inline assembly |
 | `amsterdam` | Experimental | `block.slotnum` / `slotnum()` |
 
-### Historical targets no longer supported
+### What "support deprecated" means
 
-The current Solidity compiler documentation marks `homestead`, `tangerineWhistle`, `spuriousDragon` and `byzantium` as having compiler support dropped. `constantinople`, `petersburg`, `istanbul` and `berlin` are marked deprecated. Avoid choosing these targets for new projects unless you have a specific legacy compatibility requirement and your pinned compiler still supports them.
+The current compiler documentation still lists the older targets, but marks their support as deprecated. It does **not** describe `homestead`, `tangerineWhistle`, `spuriousDragon` or `byzantium` as already removed. Deprecated targets are for legacy compatibility, not a sensible default for new contracts.
 
 ### Experimental targets
 
@@ -35,9 +39,9 @@ Experimental targets and features are not stable production targets. Their behav
 
 ## EVM target vs. network upgrade
 
-An EVM target tells the compiler which EVM-era behavior and instruction set it may generate for. It does not prove that a particular network has activated those features.
+An EVM target tells the compiler which EVM-era behavior and instruction set it may generate for. It does not prove that a particular network has activated those features. Backward compatibility between EVM targets is not guaranteed.
 
-For example, compiling for `shanghai` or later may emit `PUSH0`. If the destination chain has not activated Shanghai, executing that opcode fails. Deployment can fail immediately if the unsupported opcode is executed in initcode; otherwise, the contract may deploy but fail when a runtime call reaches it.
+For example, compiling for `shanghai` or later may emit `PUSH0`. A chain that has not activated Shanghai does not recognize that opcode. If the unsupported opcode is executed in deployment initcode, deployment fails; if it is only in the deployed runtime bytecode, deployment may succeed but calls that execute it will fail.
 
 Also distinguish opcodes from other protocol features:
 
@@ -65,7 +69,7 @@ In `foundry.toml`:
 evm_version = "cancun"
 ```
 
-### Hardhat
+### Hardhat 2 (JavaScript configuration)
 
 In `hardhat.config.js`:
 
@@ -80,7 +84,7 @@ module.exports = {
 };
 ```
 
-Pin the exact Solidity compiler release as well as the EVM target. The examples use Cancun as a compatibility target; select the target that matches the networks you intend to support.
+Pin the exact Solidity compiler release as well as the EVM target. The compiler version above is illustrative; select a maintained compiler release that fits your project and the features you need. The Cancun target is also an example, not a universal recommendation.
 
 ## Sources
 

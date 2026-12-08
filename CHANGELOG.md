@@ -1,9 +1,11 @@
 # Changelog
 
 ## 2026-12-08
-- Clarified that FOCIL's Hegotá inclusion is under reconsideration after ACDE #250; updated README and topic index to avoid presenting the scope as settled.
-- Distinguished the official Glamsterdam testnet schedule from the pencilled-in January 26 mainnet target discussed at ACDE #250.
-- Hardened the Fusaka pagination example against caller-controlled totals and arithmetic overflow.
-- Clarified that an unavailable P-256 precompile and an invalid signature both produce an empty return value, so chain support must be checked separately.
-- Updated the P-256 precompile explanation, BPO sources and Paris timing guidance.
-- Previous: added key takeaways and sources to fork pages 01–15, a README timeline and a topic index; removed the generic developer checklist; improved EVM target guidance and corrected technical explanations.
+- Final audit: corrected EVM target deprecation status against Solidity 0.8.38-develop documentation.
+- Secured the Fusaka pagination example with an admin gate and a bounded batch size.
+- Added EIP-7951 gas cost and low-s signature-malleability guidance.
+- Corrected the Istanbul EXTCODEHASH repricing and London EIP-1559 effective gas-price formula.
+- Clarified EIP-8038 write-cost components and EIP-8037 state-gas refill versus frame rollback behavior.
+- Clarified the Frontier mainnet genesis block number and EIP-155's chain-ID replay-protection scope.
+- Updated README and topic index wording for the unresolved FOCIL/Hegotá status.
+- Previous: clarified Hegotá's FOCIL status after ACDE #250, distinguished the official Glamsterdam testnet schedule from the provisional mainnet target, hardened the Fusaka pagination example, and corrected the P-256 compatibility notes.

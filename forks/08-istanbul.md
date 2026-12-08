@@ -15,7 +15,7 @@ The upgrade repriced operations to better reflect their cost to nodes, while als
 | [152](https://eips.ethereum.org/EIPS/eip-152) | BLAKE2 `F` precompile |
 | [1108](https://eips.ethereum.org/EIPS/eip-1108) | Cheaper `alt_bn128` operations |
 | [1344](https://eips.ethereum.org/EIPS/eip-1344) | `CHAINID` opcode |
-| [1884](https://eips.ethereum.org/EIPS/eip-1884) | `SLOAD` 200 → 800, `BALANCE` 400 → 700, and `SELFBALANCE` |
+| [1884](https://eips.ethereum.org/EIPS/eip-1884) | `SLOAD` 200 → 800, `BALANCE` 400 → 700, `EXTCODEHASH` 400 → 700, and `SELFBALANCE` |
 | [2028](https://eips.ethereum.org/EIPS/eip-2028) | Non-zero calldata byte: 68 → 16 gas |
 | [2200](https://eips.ethereum.org/EIPS/eip-2200) | Net metering for `SSTORE` |
 
@@ -49,7 +49,7 @@ Forwarding gas is not, by itself, reentrancy protection. If a payout function al
 
 ## Key takeaways
 
-- Do not rely on the 2,300 gas stipend.
+- Do not rely on the 2,300-gas stipend.
 - Pair `call` with reentrancy protection.
 
 ## Sources

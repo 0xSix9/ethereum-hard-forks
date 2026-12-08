@@ -36,7 +36,7 @@ These pages cover the major Ethereum mainnet upgrade packages. Smaller follow-up
 | 2016 | [Homestead](forks/02-homestead.md) | `DELEGATECALL` |
 | 2016 | [DAO Fork](forks/03-dao-fork.md) | Exceptional state change; reentrancy lesson |
 | 2016 | [Tangerine Whistle](forks/04-tangerine-whistle.md) | Gas repricing and the 63/64 rule |
-| 2016 | [Spurious Dragon](forks/05-spurious-dragon.md) | EIP-155 replay protection; 24 KiB code limit |
+| 2016 | [Spurious Dragon](forks/05-spurious-dragon.md) | EIP-155 replay protection across different chain IDs; 24 KiB code limit |
 | 2017 | [Byzantium](forks/06-byzantium.md) | `REVERT`, `STATICCALL`, return data |
 | 2019 | [Constantinople / Petersburg](forks/07-constantinople.md) | `CREATE2`, shifts |
 | 2019 | [Istanbul](forks/08-istanbul.md) | Gas repricing and `CHAINID` |
@@ -53,7 +53,7 @@ These pages cover the major Ethereum mainnet upgrade packages. Smaller follow-up
 | Upgrade | Status on 2026-12-08 | Developer angle |
 |---|---|---|
 | [Glamsterdam](forks/16-glamsterdam.md) | Hoodi testnet scheduled for Dec 15; Jan 26, 2027 is a pencilled-in, unofficial mainnet target | State-gas pricing, block-level access lists, ePBS |
-| [Hegotá](forks/17-hegota.md) | In planning; Q2 2027 is an unconfirmed target. FOCIL's inclusion is being reconsidered after the Dec 3 call | Frame transactions and account abstraction; FOCIL status is unsettled |
+| [Hegotá](forks/17-hegota.md) | In planning; Q2 2027 is unconfirmed. FOCIL's listing on the roadmap conflicts with the later ACDE #250 client discussion; formal DFI status is pending | Frame transactions and account abstraction; FOCIL status is unsettled |
 
 Upgrade scope and activation dates can change. Distinguish an official activation schedule from a target discussed in a developer meeting, and check the latest upgrade meta before relying on future behavior.
 
@@ -64,7 +64,7 @@ Upgrade scope and activation dates can change. Distinguish an official activatio
 | Homestead | `DELEGATECALL` | Foundation of proxy and library patterns |
 | DAO Fork | Irregular state change | Demonstrates the governance and social consequences of a contentious fork |
 | Tangerine Whistle | 63/64 gas rule | A child call cannot receive more than the protocol cap |
-| Spurious Dragon | Chain ID in transaction signatures; 24 KiB code limit | Transaction replay protection and deploy-size constraints |
+| Spurious Dragon | Chain ID in transaction signatures; 24 KiB code limit | Transaction replay protection across different chain IDs and deploy-size constraints |
 | Byzantium | `REVERT`, `STATICCALL`, return-data opcodes | Error propagation and read-only external calls |
 | Constantinople | `CREATE2`, shift opcodes | Deterministic deployment addresses and cheaper bit operations |
 | Istanbul | `CHAINID`, `SELFBALANCE`, gas repricing | Chain-aware contracts and changed assumptions about fixed gas stipends |
