@@ -54,7 +54,7 @@ contract Counter {
 
 - Contract code is immutable unless you design upgradeability.
 - Storage is persistent and expensive; keep on-chain state small.
-- Every operation costs gas, so avoid unbounded loops.
+- Execution consumes gas, so bound loops and avoid unbounded work.
 
 ## Sources
 
