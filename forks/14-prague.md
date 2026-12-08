@@ -17,7 +17,7 @@ Better wallet experience, better staking, and more room for rollups.
 | [7691](https://eips.ethereum.org/EIPS/eip-7691) | Blob target 3 → 6, max 6 → 9 |
 | [7002](https://eips.ethereum.org/EIPS/eip-7002) | Withdrawals and exits triggered from the execution layer |
 | [7251](https://eips.ethereum.org/EIPS/eip-7251) | Validator balance up to 2,048 ETH |
-| 6110, 7549, 7685 | Deposits, attestations, request framework |
+| [6110](https://eips.ethereum.org/EIPS/eip-6110), [7549](https://eips.ethereum.org/EIPS/eip-7549), [7685](https://eips.ethereum.org/EIPS/eip-7685) | Deposits, attestations, request framework |
 
 ## EIP-7702
 The account's code becomes `0xef0100 || address`. Calls to the EOA run that contract's code with the EOA's storage and balance. It stays until changed.
@@ -51,6 +51,9 @@ contract Delegation {
 - [EIP-7600: Pectra meta](https://eips.ethereum.org/EIPS/eip-7600)
 - [EIP-7702: Set EOA account code](https://eips.ethereum.org/EIPS/eip-7702)
 - [EIP-2935: Historical block hashes](https://eips.ethereum.org/EIPS/eip-2935)
+- [EIP-6110: Supply validator deposits on the execution layer](https://eips.ethereum.org/EIPS/eip-6110)
+- [EIP-7549: Move committee index outside Attestation](https://eips.ethereum.org/EIPS/eip-7549)
+- [EIP-7685: General purpose execution layer requests](https://eips.ethereum.org/EIPS/eip-7685)
 
 ---
 [← Dencun](13-cancun.md) · [Overview](../README.md) · [Next →](15-osaka.md)

@@ -18,7 +18,7 @@ Dencun introduced blob transactions to reduce data-availability costs for rollup
 | [5656](https://eips.ethereum.org/EIPS/eip-5656) | `MCOPY` memory-copy opcode |
 | [4788](https://eips.ethereum.org/EIPS/eip-4788) | Beacon block roots exposed through a system contract |
 | [6780](https://eips.ethereum.org/EIPS/eip-6780) | Changes `SELFDESTRUCT`: older contracts are no longer deleted; same-transaction creations retain the old deletion behavior |
-| 7044, 7045, 7514 | Consensus-layer changes |
+| [7044](https://eips.ethereum.org/EIPS/eip-7044), [7045](https://eips.ethereum.org/EIPS/eip-7045), [7514](https://eips.ethereum.org/EIPS/eip-7514) | Consensus-layer changes |
 
 ## Transient reentrancy guard
 
@@ -61,6 +61,9 @@ abstract contract TransientGuard {
 - [EIP-1153: Transient storage opcodes](https://eips.ethereum.org/EIPS/eip-1153)
 - [EIP-6780: SELFDESTRUCT only in same transaction](https://eips.ethereum.org/EIPS/eip-6780)
 - [EIP-4844: Shard Blob Transactions](https://eips.ethereum.org/EIPS/eip-4844)
+- [EIP-7044: Perpetually Valid Signed Voluntary Exits](https://eips.ethereum.org/EIPS/eip-7044)
+- [EIP-7045: Increase max attestation inclusion slot](https://eips.ethereum.org/EIPS/eip-7045)
+- [EIP-7514: Add max epoch churn limit](https://eips.ethereum.org/EIPS/eip-7514)
 
 ---
 [← Shapella](12-shanghai.md) · [Overview](../README.md) · [Next →](14-prague.md)

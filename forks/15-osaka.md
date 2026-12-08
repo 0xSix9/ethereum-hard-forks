@@ -19,7 +19,7 @@ Scale blob data safely and set limits needed for a higher gas limit.
 | [7823](https://eips.ethereum.org/EIPS/eip-7823), [7883](https://eips.ethereum.org/EIPS/eip-7883) | `modexp` limits and repricing |
 | [7918](https://eips.ethereum.org/EIPS/eip-7918) | Blob base fee floor tied to execution cost |
 | [7934](https://eips.ethereum.org/EIPS/eip-7934) | Block size limit |
-| [7892](https://eips.ethereum.org/EIPS/eip-7892), 7642, 7910, 7917, 7935 | BPO mechanism, networking, RPC, proposer lookahead, 60M gas limit |
+| [7892](https://eips.ethereum.org/EIPS/eip-7892), [7642](https://eips.ethereum.org/EIPS/eip-7642), [7910](https://eips.ethereum.org/EIPS/eip-7910), [7917](https://eips.ethereum.org/EIPS/eip-7917), [7935](https://eips.ethereum.org/EIPS/eip-7935) | BPO mechanism, networking, RPC, proposer lookahead, 60M gas limit |
 
 ## Passkey-related signature verification
 
@@ -115,6 +115,10 @@ Blob Parameter Only (BPO) forks change blob parameters without introducing a bro
 - [EIP-7825: Transaction gas limit cap](https://eips.ethereum.org/EIPS/eip-7825)
 - [EIP-7951: secp256r1 precompile](https://eips.ethereum.org/EIPS/eip-7951)
 - [EIP-7892: Blob Parameter Only hardforks](https://eips.ethereum.org/EIPS/eip-7892)
+- [EIP-7642](https://eips.ethereum.org/EIPS/eip-7642)
+- [EIP-7910](https://eips.ethereum.org/EIPS/eip-7910)
+- [EIP-7917](https://eips.ethereum.org/EIPS/eip-7917)
+- [EIP-7935](https://eips.ethereum.org/EIPS/eip-7935)
 - [EIP-8141: Frame Transactions and canonical P-256 verification](https://eips.ethereum.org/EIPS/eip-8141)
 
 ---
