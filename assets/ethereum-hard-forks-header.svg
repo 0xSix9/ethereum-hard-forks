@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="320" viewBox="0 0 1120 320" role="img" aria-labelledby="title desc">
+  <title id="title">Ethereum Hard Forks</title>
+  <desc id="desc">An animated dark banner showing the Ethereum diamond, flowing protocol data, and a timeline of major network upgrades.</desc>
+  <rect width="1120" height="320" rx="18" fill="#080c18"/>
+  <rect x="9" y="9" width="1102" height="302" rx="18" fill="none" stroke="#8276c8" stroke-opacity=".28"/>
+  <g stroke="#91a4d8" stroke-opacity=".075" stroke-width="1">
+    <path d="M40 10V310 M80 10V310 M120 10V310 M160 10V310 M200 10V310 M240 10V310 M280 10V310 M320 10V310 M360 10V310 M400 10V310 M440 10V310 M480 10V310 M520 10V310 M560 10V310 M600 10V310 M640 10V310 M680 10V310 M720 10V310 M760 10V310 M800 10V310 M840 10V310 M880 10V310 M920 10V310 M960 10V310 M1000 10V310 M1040 10V310 M1080 10V310"/>
+    <path d="M10 40H1110 M10 80H1110 M10 120H1110 M10 160H1110 M10 200H1110 M10 240H1110 M10 280H1110"/>
+  </g>
+  <path d="M28 58V28H126 M994 292H1092V262" fill="none" stroke="#8b72ff" stroke-width="2" stroke-opacity=".7"/>
+  <path d="M28 28H125 M286 25H342 M1092 292H1008" fill="none" stroke="#62d7ff" stroke-width="1.5" stroke-opacity=".45"/>
+  <circle cx="342" cy="25" r="3" fill="#79dcff"><animate attributeName="opacity" values=".35;1;.35" dur="2.4s" repeatCount="indefinite"/></circle>
+  <g>
+    <ellipse cx="248" cy="145" rx="91" ry="108" fill="none" stroke="#7864ef" stroke-width="1.2" stroke-opacity=".75"><animate attributeName="stroke-opacity" values=".38;.9;.38" dur="3.8s" repeatCount="indefinite"/></ellipse>
+    <ellipse cx="248" cy="145" rx="78" ry="94" fill="none" stroke="#59cfff" stroke-width="1" stroke-opacity=".38"/>
+    <path d="M248 45L310 141L248 176L186 141Z" fill="#6750dc" fill-opacity=".92" stroke="#b5a7ff" stroke-width="1.4"/>
+    <path d="M248 45L310 141L248 176Z" fill="#36a6d9" fill-opacity=".88" stroke="#7edcff" stroke-width="1.1"/>
+    <path d="M186 157L248 190L248 257Z" fill="#493aa8" fill-opacity=".9" stroke="#9d8bff" stroke-width="1.2"/>
+    <path d="M248 190L310 157L248 257Z" fill="#176b9d" fill-opacity=".94" stroke="#6bd7ff" stroke-width="1.2"/>
+    <path d="M248 45V257 M186 141L248 176L310 141 M186 157L248 190L310 157" fill="none" stroke="#d0c8ff" stroke-opacity=".72" stroke-width="1.2"/>
+    <circle cx="248" cy="36" r="3.3" fill="#81e0ff"><animate attributeName="r" values="2.5;4;2.5" dur="2.2s" repeatCount="indefinite"/></circle>
+    <circle cx="157" cy="145" r="2.5" fill="#8b7cff"><animate attributeName="opacity" values=".3;1;.3" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="339" cy="145" r="2.5" fill="#6edaff"><animate attributeName="opacity" values="1;.25;1" dur="2.8s" repeatCount="indefinite"/></circle>
+    <circle cx="263" cy="252" r="3.2" fill="#75dcff"><animate attributeName="r" values="2;4;2" dur="3s" repeatCount="indefinite"/></circle>
+  </g>
+  <g stroke="#8d7cff" stroke-width="2" stroke-opacity=".8" fill="#73dfff">
+    <path d="M82 66H103 M82 102H103 M82 138H103 M82 174H103 M82 210H103"/>
+    <rect x="103" y="63" width="5" height="6"/><rect x="103" y="99" width="5" height="6"/><rect x="103" y="135" width="5" height="6"/><rect x="103" y="171" width="5" height="6"/><rect x="103" y="207" width="5" height="6"/>
+  </g>
+  <g font-family="Arial, Helvetica, sans-serif" font-weight="700">
+    <text x="420" y="112" font-size="43" letter-spacing="1.2" fill="#eef0ff">ETHEREUM</text>
+    <text x="420" y="164" font-size="43" letter-spacing="1.1" fill="#a88dff">HARD FORKS<animate attributeName="fill" values="#a88dff;#7acfff;#a88dff" dur="5s" repeatCount="indefinite"/></text>
+  </g>
+  <text x="423" y="199" font-family="Arial, Helvetica, sans-serif" font-size="15" fill="#adbad4">A developer-focused history of protocol evolution</text>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="9" fill="#c9caff" text-anchor="middle">
+    <rect x="423" y="225" width="54" height="23" rx="7" fill="#171c30" stroke="#8b7aff" stroke-opacity=".68"/><text x="450" y="240">EVM</text>
+    <rect x="489" y="225" width="60" height="23" rx="7" fill="#171c30" stroke="#8b7aff" stroke-opacity=".68"/><text x="519" y="240">EIPS</text>
+    <rect x="561" y="225" width="100" height="23" rx="7" fill="#171c30" stroke="#8b7aff" stroke-opacity=".68"/><text x="611" y="240">CONSENSUS</text>
+  </g>
+  <g fill="none" stroke="#65cfff" stroke-width="1.1" stroke-opacity=".42">
+    <path d="M805 117C875 104 1000 104 1080 117"/>
+    <path d="M805 165C880 153 1002 153 1080 165" stroke-opacity=".34"/>
+    <path d="M805 213C880 226 1000 226 1080 213" stroke-opacity=".3"/>
+  </g>
+  <g fill="#75dcff">
+    <circle cx="810" cy="117" r="3.2"><animate attributeName="cx" values="810;1075;810" dur="5.2s" repeatCount="indefinite"/></circle>
+    <circle cx="1075" cy="165" r="3.2"><animate attributeName="cx" values="1075;810;1075" dur="4.6s" repeatCount="indefinite"/></circle>
+    <circle cx="810" cy="213" r="3.2"><animate attributeName="cx" values="810;1075;810" dur="5.8s" repeatCount="indefinite"/></circle>
+  </g>
+  <g fill="#64cfff" fill-opacity=".18">
+    <circle cx="810" cy="117" r="8"><animate attributeName="cx" values="810;1075;810" dur="5.2s" repeatCount="indefinite"/></circle>
+    <circle cx="1075" cy="165" r="8"><animate attributeName="cx" values="1075;810;1075" dur="4.6s" repeatCount="indefinite"/></circle>
+    <circle cx="810" cy="213" r="8"><animate attributeName="cx" values="810;1075;810" dur="5.8s" repeatCount="indefinite"/></circle>
+  </g>
+  <text x="790" y="43" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" letter-spacing="1.1" fill="#aeb5d1">PROTOCOL EVOLUTION</text>
+  <text x="1002" y="43" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#76dfff">2015 — 2027</text>
+  <path d="M790 58H1080" stroke="#9ba5c6" stroke-opacity=".3"/>
+  <path d="M423 291H1080" stroke="#8a99bd" stroke-opacity=".58" stroke-width="1"/>
+  <g fill="#a697ff">
+    <circle cx="438" cy="291" r="2.4"/><circle cx="530" cy="291" r="2.4"/><circle cx="622" cy="291" r="2.4"/><circle cx="735" cy="291" r="2.4"/><circle cx="831" cy="291" r="2.4"/><circle cx="927" cy="291" r="2.4"/><circle cx="1035" cy="291" r="2.4"/>
+  </g>
+  <rect x="423" y="287" width="30" height="8" rx="4" fill="#61d5ff" fill-opacity=".75"><animate attributeName="x" values="423;1050;423" dur="8s" repeatCount="indefinite"/></rect>
+  <g font-family="Arial, Helvetica, sans-serif" font-size="8.5" fill="#8594b6" text-anchor="middle" letter-spacing=".2">
+    <text x="438" y="307">FRONTIER</text><text x="530" y="307">DAO</text><text x="622" y="307">BYZANTIUM</text><text x="735" y="307">LONDON</text><text x="831" y="307">MERGE</text><text x="927" y="307">DENCUN</text><text x="1035" y="307">FUSAKA</text>
+  </g>
+</svg>
