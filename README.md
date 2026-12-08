@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/ethereum-hard-forks-header.svg" alt="Animated Ethereum Hard Forks banner" width="100%" />
+</p>
+
 # Major Ethereum Mainnet Upgrades for Smart Contract Developers
 
 Ethereum mainnet upgrades, explained through one question: **what changes for the contracts and applications you build?**
