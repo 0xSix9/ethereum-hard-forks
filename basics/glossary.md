@@ -17,7 +17,7 @@ Short definitions of words used across this repository.
 | **EVM** | Ethereum Virtual Machine: the engine that runs contracts. |
 | **Gas** | A unit for measuring EVM execution and resource use; it is not ETH. Transaction fees are paid in ETH and depend on gas used and the effective gas price. Blob transactions also pay a separate blob-gas fee. |
 | **Mainnet / testnet** | The real network / a practice network with no real value. |
-| **Nonce** | A context-specific counter. An EOA transaction nonce orders transactions and prevents replay; an app may use a separate nonce to prevent a signed message from being reused. |
+| **Nonce** | A context-specific counter. An EOA transaction nonce orders a sender's transactions and prevents the same transaction from being accepted twice by that account on the same chain. Chain ID binds replay-protected transactions to a network. An app may use a separate nonce to prevent a signed message from being reused. |
 | **Opcode** | A single instruction of the EVM, such as `SLOAD`. |
 | **Precompile** | A built-in function available at a fixed address. |
 | **Proxy** | A contract that keeps the data and borrows code from another contract. |
