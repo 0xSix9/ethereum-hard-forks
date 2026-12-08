@@ -55,6 +55,17 @@ abstract contract TransientGuard {
 - `tload` reads the sticky note. If it is already set, someone is re-entering, so the call is cancelled.
 - `tstore(slot, 1)` locks, and `tstore(slot, 0)` unlocks.
 
+## Compiler target
+
+The pragma `^0.8.24` sets the allowed Solidity compiler range; it does **not** select the EVM target. This example uses the Cancun `TLOAD` and `TSTORE` opcodes, so compile it with a compatible 0.8.x compiler (0.8.24 or newer) and set `evmVersion` to `cancun` or a later target on a network that supports these opcodes.
+
+For Foundry, for example:
+
+```toml
+[profile.default]
+evm_version = "cancun"
+```
+
 ## Security and compatibility
 
 - Transient storage is shared across calls to the same contract during one transaction. Leaving a lock set can block a later, otherwise valid call in the same transaction (for example, in a batch). Clear it when the guarded section completes.
