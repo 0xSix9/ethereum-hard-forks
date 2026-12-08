@@ -13,4 +13,4 @@
 - [Cointelegraph: Hegotá priorities](https://cointelegraph.com/news/ethereum-foundation-names-2-must-ship-eips-for-hegot-upgrade)
 
 ---
-[← Previous](07-glamsterdam.md) · [Overview](../README.md)
+[← Glamsterdam](16-glamsterdam.md) · [Overview](../README.md)

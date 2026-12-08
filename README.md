@@ -7,21 +7,34 @@ _Last updated: 2026-12-08_
 ## Start here
 
 1. New to the topic? Read [What is a hard fork?](basics/what-is-a-hard-fork.md)
-2. Want the history? Follow the eras below in order.
+2. Want the history? Follow the fork pages below in order.
 3. Shipping code? Use the [EVM version guide](guides/evm-versions.md) and the [developer checklist](guides/developer-checklist.md).
 
-## Eras
+## All forks
 
-| # | Era | Years | Forks |
-|---|-----|-------|-------|
-| 1 | [Genesis](forks/01-genesis.md) | 2015–2016 | Frontier, Frontier Thawing, Homestead |
-| 2 | [Crisis and defense](forks/02-crisis-and-defense.md) | 2016 | DAO Fork, Tangerine Whistle, Spurious Dragon |
-| 3 | [Metropolis and Istanbul](forks/03-metropolis-and-istanbul.md) | 2017–2020 | Byzantium, Constantinople, Petersburg, Istanbul, Muir Glacier |
-| 4 | [Fee market](forks/04-fee-market.md) | 2021–2022 | Berlin, London, Arrow Glacier, Gray Glacier |
-| 5 | [Proof of Stake](forks/05-proof-of-stake.md) | 2020–2023 | Beacon Chain, Altair, Bellatrix, Paris (The Merge), Shapella |
-| 6 | [Scaling](forks/06-scaling.md) | 2024–2026 | Dencun, Pectra, Fusaka, BPO1, BPO2 |
-| 7 | [Glamsterdam](forks/07-glamsterdam.md) | next | On testnets |
-| 8 | [Hegotá](forks/08-hegota.md) | later | In planning |
+Each page covers why it happened, what changed and what it means for your code.
+
+| Year | Fork | Key topic |
+|---|---|---|
+| 2015 | [Frontier](forks/01-frontier.md) | EVM and gas |
+| 2016 | [Homestead](forks/02-homestead.md) | `DELEGATECALL` |
+| 2016 | [DAO Fork](forks/03-dao-fork.md) | Reentrancy |
+| 2016 | [Tangerine Whistle](forks/04-tangerine-whistle.md) | 63/64 rule |
+| 2016 | [Spurious Dragon](forks/05-spurious-dragon.md) | Chain ID, code size limit |
+| 2017 | [Byzantium](forks/06-byzantium.md) | `REVERT`, `STATICCALL` |
+| 2019 | [Constantinople / Petersburg](forks/07-constantinople.md) | `CREATE2` |
+| 2019 | [Istanbul](forks/08-istanbul.md) | Gas repricing |
+| 2021 | [Berlin](forks/09-berlin.md) | Cold and warm access |
+| 2021 | [London](forks/10-london.md) | EIP-1559 |
+| 2022 | [Paris (The Merge)](forks/11-paris-merge.md) | Proof of Stake |
+| 2023 | [Shapella](forks/12-shanghai.md) | `PUSH0`, withdrawals |
+| 2024 | [Dencun](forks/13-cancun.md) | Blobs, transient storage |
+| 2025 | [Pectra](forks/14-prague.md) | EIP-7702 |
+| 2025 | [Fusaka](forks/15-osaka.md) | Gas cap, passkeys |
+| next | [Glamsterdam](forks/16-glamsterdam.md) | State gas repricing |
+| later | [Hegotá](forks/17-hegota.md) | Account abstraction |
+
+Code examples are for learning. They are not audited and should not be copied into production as they are.
 
 ## Most important changes for contract developers
 

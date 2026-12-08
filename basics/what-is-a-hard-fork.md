@@ -6,7 +6,7 @@ A **soft fork** only tightens the rules, so old nodes still accept new blocks.
 
 ## Planned upgrade vs. chain split
 
-Most Ethereum hard forks are planned upgrades: everyone moves together and no new coin appears. The exception is the [DAO Fork](../forks/02-crisis-and-defense.md), where part of the community stayed on the old chain, now Ethereum Classic.
+Most Ethereum hard forks are planned upgrades: everyone moves together and no new coin appears. The exception is the [DAO Fork](../forks/03-dao-fork.md), where part of the community stayed on the old chain, now Ethereum Classic.
 
 ## Two layers, two names
 

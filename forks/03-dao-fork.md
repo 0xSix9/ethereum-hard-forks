@@ -1,0 +1,53 @@
+# DAO Fork
+
+| Date | Block | Meta |
+|------|-------|------|
+| 2016-07-20 | 1,920,000 | [EIP-779](https://eips.ethereum.org/EIPS/eip-779) |
+
+## Why it happened
+The DAO was a large on-chain investment fund. An attacker exploited **reentrancy**: the contract sent ETH before updating the balance, so the receiver could call `withdraw` again and again.
+
+## What changed
+No new opcode. The fork moved funds from the affected contracts into a withdrawal contract by editing state directly.
+
+The community split: the forked chain is Ethereum, the original continued as **Ethereum Classic**.
+
+## The bug and the fix
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Vulnerable {
+    mapping(address => uint256) public balances;
+
+    function deposit() external payable { balances[msg.sender] += msg.value; }
+
+    function withdraw() external {
+        uint256 amount = balances[msg.sender];
+        (bool ok, ) = msg.sender.call{value: amount}("");  // external call first
+        require(ok);
+        balances[msg.sender] = 0;                          // too late
+    }
+}
+
+contract Safe {
+    mapping(address => uint256) public balances;
+
+    function deposit() external payable { balances[msg.sender] += msg.value; }
+
+    function withdraw() external {
+        uint256 amount = balances[msg.sender];  // checks
+        balances[msg.sender] = 0;               // effects
+        (bool ok, ) = msg.sender.call{value: amount}("");  // interactions
+        require(ok);
+    }
+}
+```
+
+## Lessons
+- Follow **checks-effects-interactions**, or use a reentrancy guard.
+- Reentrancy can cross functions and contracts, and can be read-only.
+
+---
+[← Homestead](02-homestead.md) · [Overview](../README.md) · [Next →](04-tangerine-whistle.md)

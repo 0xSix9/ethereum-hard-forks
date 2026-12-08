@@ -1,0 +1,48 @@
+# Byzantium
+
+| Date | Block | Meta |
+|------|-------|------|
+| 2017-10-16 | 4,370,000 | [EIP-609](https://eips.ethereum.org/EIPS/eip-609) |
+
+## Why it happened
+First half of the "Metropolis" upgrade: better developer tools and cryptography.
+
+## Changes
+| EIP | Change |
+|-----|--------|
+| [140](https://eips.ethereum.org/EIPS/eip-140) | `REVERT`: roll back, return data, keep unused gas |
+| [211](https://eips.ethereum.org/EIPS/eip-211) | `RETURNDATASIZE`, `RETURNDATACOPY`: dynamic return values |
+| [214](https://eips.ethereum.org/EIPS/eip-214) | `STATICCALL`: calls that cannot modify state |
+| [198](https://eips.ethereum.org/EIPS/eip-198) | `modexp` precompile |
+| [196](https://eips.ethereum.org/EIPS/eip-196), [197](https://eips.ethereum.org/EIPS/eip-197) | Curve add, multiply and pairing (zk-SNARK verification) |
+| [658](https://eips.ethereum.org/EIPS/eip-658) | Receipts include success or failure |
+| [100](https://eips.ethereum.org/EIPS/eip-100), [649](https://eips.ethereum.org/EIPS/eip-649) | Difficulty, bomb delay, reward 5 → 3 ETH |
+
+## Revert data in practice
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Errors {
+    error Insufficient(uint256 available, uint256 required);
+
+    function spend(uint256 available, uint256 required) external pure {
+        if (available < required) revert Insufficient(available, required);
+    }
+
+    function trySpend() external view returns (bytes memory reason) {
+        try this.spend(1, 2) {} catch (bytes memory data) {
+            reason = data;      // selector + arguments
+        }
+    }
+}
+```
+
+Custom errors are a later Solidity feature (0.8.4) built on `REVERT` data.
+
+## Security
+`view` functions are called with `STATICCALL`, but a view can still return **inconsistent values during reentrancy**.
+
+---
+[← Spurious Dragon](05-spurious-dragon.md) · [Overview](../README.md) · [Next →](07-constantinople.md)

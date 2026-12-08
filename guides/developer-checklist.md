@@ -20,4 +20,4 @@
 ## Before the next fork
 - [ ] Run tests against a testnet or fork where the upgrade is active
 - [ ] Check indexers and backends for changed logs, receipts and gas estimates
-- [ ] Review the [Glamsterdam](../forks/07-glamsterdam.md) changes
+- [ ] Review the [Glamsterdam](../forks/16-glamsterdam.md) changes

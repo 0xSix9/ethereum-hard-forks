@@ -40,6 +40,17 @@
 | [7997](https://eips.ethereum.org/EIPS/eip-7997) | Deterministic deployment factory becomes part of the protocol |
 | [8246](https://eips.ethereum.org/EIPS/eip-8246) | `SELFDESTRUCT` no longer burns ETH |
 
+## How to prepare
+1. Search your code for fixed gas values: `{gas:`, `gasleft()`, `.transfer(`, `.send(`.
+2. Run your tests and deployment scripts on Sepolia, where the upgrade is active.
+3. Re-estimate gas in your frontend and bots instead of using constants.
+4. In indexers, filter `Transfer` logs by token address.
+
+```solidity
+// Risky after repricing: a constant that was "enough" before
+(bool ok, ) = target.call{gas: 50_000}(data);
+```
+
 ## Sources
 - [EF blog: Hoodi reschedule](https://blog.ethereum.org/2026/12/01/glamsterdam-hoodi-reschedule)
 - [Chainstack: Glamsterdam notes](https://docs.chainstack.com/docs/ethereum-glamsterdam-upgrade)
@@ -47,4 +58,4 @@
 - [EIP-7773: Glamsterdam meta](https://eips.ethereum.org/EIPS/eip-7773)
 
 ---
-[← Previous](06-scaling.md) · [Overview](../README.md) · [Next →](08-hegota.md)
+[← Fusaka](15-osaka.md) · [Overview](../README.md) · [Next →](17-hegota.md)

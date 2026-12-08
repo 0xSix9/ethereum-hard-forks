@@ -1,0 +1,40 @@
+# Spurious Dragon
+
+| Date | Block | EIPs |
+|------|-------|------|
+| 2016-11-22 | 2,675,000 | [155](https://eips.ethereum.org/EIPS/eip-155), [160](https://eips.ethereum.org/EIPS/eip-160), [161](https://eips.ethereum.org/EIPS/eip-161), [170](https://eips.ethereum.org/EIPS/eip-170) |
+
+## Why it happened
+Second response to the spam attacks, plus replay problems between Ethereum and Ethereum Classic.
+
+## Changes
+- **EIP-155**: transactions can sign the chain ID, so they cannot be replayed on another chain.
+- **EIP-160**: `EXP` costs more.
+- **EIP-161**: cleanup of empty accounts. New contracts start with nonce 1.
+- **EIP-170**: runtime code is limited to **24,576 bytes**.
+
+## Developer impact
+EIP-155 protects **transactions**, not your off-chain signed messages. Include the chain ID and contract address yourself (EIP-712):
+
+```solidity
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.20;
+
+contract Domain {
+    function domainSeparator() public view returns (bytes32) {
+        return keccak256(abi.encode(
+            keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)"),
+            keccak256("MyApp"),
+            keccak256("1"),
+            block.chainid,        // opcode added later, in Istanbul
+            address(this)
+        ));
+    }
+}
+```
+
+## Hitting the size limit?
+Move logic into external libraries, split contracts, use custom errors, or use proxies. Check with `forge build --sizes`.
+
+---
+[← Tangerine Whistle](04-tangerine-whistle.md) · [Overview](../README.md) · [Next →](06-byzantium.md)
