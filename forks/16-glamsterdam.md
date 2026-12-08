@@ -4,11 +4,11 @@
 
 | Network | Date (UTC) | State |
 |---------|------------|-------|
-| Sepolia | 2026-10-06 | Active |
+| Sepolia | 2026-10-06 13:53:36 | Active |
 | Hoodi | 2026-12-15 19:12:24 | Scheduled |
-| Mainnet | 2027-01-26 (provisional) | Reported target, depends on Hoodi; not officially announced |
+| Mainnet | 2027-01-26 (pencilled-in target) | Discussed by client developers; not an official activation schedule |
 
-The Hoodi schedule above follows the Ethereum Foundation announcement of 2026-12-01. It supersedes the earlier Hoodi schedule that was postponed in October.
+The Ethereum Foundation's December 1 announcement confirms the Sepolia and Hoodi schedules and explicitly leaves mainnet activation as TBD. The January 26, 2027 date was discussed as a conditional target at ACDE #250 on December 3; it depends on a successful Hoodi fork and must not be presented as a confirmed date.
 
 ## Headline features
 
@@ -53,8 +53,8 @@ The values above describe the current EIP proposals and can change before activa
 Under EIP-8037:
 
 - The `GAS` opcode and Solidity's `gasleft()` expose execution gas, not the separate state-gas reservoir.
-- State-gas charges draw from the reservoir first and then from execution gas if the reservoir is exhausted.
-- Reverting or undoing state creation can refill state-gas. In some cases, this can make `gasleft()` increase between two reads.
+- State-gas charges draw from the reservoir first. Once it is exhausted, additional state-gas charges draw from execution gas.
+- Reverting or undoing state creation can refill gas in last-in, first-out order. In some cases, this can make `gasleft()` increase between two reads.
 - Code that assumes the difference between two `gasleft()` readings is always a non-negative measure of total work can break. Bundlers and other systems that meter subcalls need to account for state-gas explicitly.
 
 This is especially relevant to relayers, smart-account infrastructure, paymasters and contracts that forward a fixed amount of gas.
@@ -76,8 +76,8 @@ The example is illustrative: the risk depends on the target call, its state acce
 
 ## Sources
 
-- [CryptoTimes: provisional mainnet target (2026-12-08)](https://www.cryptotimes.io/2026/12/08/ethereums-next-upgrade-targets-january-2027-after-hoodi-testnet-plan/)
 - [Ethereum Foundation: Glamsterdam Hoodi Testnet Reschedule (2026-12-01)](https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule)
+- [ACDE #250 meeting notes (2026-12-03): provisional January 26 mainnet target](https://ethereum-magicians.org/t/all-core-devs-execution-acde-250-december-3-2026/30463)
 - [EIP-7773: Glamsterdam upgrade meta](https://eips.ethereum.org/EIPS/eip-7773)
 - [EIP-8037: State Creation Gas Cost Increase](https://eips.ethereum.org/EIPS/eip-8037)
 - [EIP-8038: State-Access Gas Cost Update](https://eips.ethereum.org/EIPS/eip-8038)

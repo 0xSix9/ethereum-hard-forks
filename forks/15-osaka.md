@@ -1,25 +1,29 @@
 # Fusaka (Osaka + Fulu)
 
-| Date | Block | Meta |
+| Date | Block | EIPs |
 |------|-------|------|
 | 2025-12-03 | 23,935,694 | [EIP-7607](https://eips.ethereum.org/EIPS/eip-7607) |
 
 ## Why it happened
+
 Scale blob data safely and set limits needed for a higher gas limit.
 
 ## Changes
+
 | EIP | Change |
 |-----|--------|
 | [7594](https://eips.ethereum.org/EIPS/eip-7594) | PeerDAS: nodes sample blob data instead of downloading all of it |
-| [7825](https://eips.ethereum.org/EIPS/eip-7825) | Per-transaction cap of 16,777,216 gas |
+| [7825](https://eips.ethereum.org/EIPS/eip-7825) | Per-transaction gas-limit cap of 16,777,216 (2^24) |
 | [7939](https://eips.ethereum.org/EIPS/eip-7939) | `CLZ` opcode |
-| [7951](https://eips.ethereum.org/EIPS/eip-7951) | `P256VERIFY` precompile at `0x100` |
+| [7951](https://eips.ethereum.org/EIPS/eip-7951) | `P256VERIFY` precompile at `0x100`, for secp256r1 (P-256) verification |
 | [7823](https://eips.ethereum.org/EIPS/eip-7823), [7883](https://eips.ethereum.org/EIPS/eip-7883) | `modexp` limits and repricing |
 | [7918](https://eips.ethereum.org/EIPS/eip-7918) | Blob base fee floor tied to execution cost |
 | [7934](https://eips.ethereum.org/EIPS/eip-7934) | Block size limit |
 | [7892](https://eips.ethereum.org/EIPS/eip-7892), 7642, 7910, 7917, 7935 | BPO mechanism, networking, RPC, proposer lookahead, 60M gas limit |
 
-## Passkey signatures
+## Passkey-related signature verification
+
+EIP-7951 adds a P-256 signature-verification primitive that can be used as part of passkey/WebAuthn flows. The precompile does not implement the complete WebAuthn protocol.
 
 ```solidity
 // SPDX-License-Identifier: MIT
@@ -31,39 +35,62 @@ contract P256 {
     {
         (bool ok, bytes memory out) =
             address(0x100).staticcall(abi.encode(hash, r, s, x, y));
-        // invalid signatures return empty data, not false
+
+        // EIP-7951 returns 32 bytes containing 1 for a valid signature.
+        // Invalid signatures and malformed inputs return empty data.
         return ok && out.length == 32 && abi.decode(out, (uint256)) == 1;
     }
 }
 ```
 
-WebAuthn needs more checks than this (client data, challenge, flags). Use an audited library. Add replay protection and consider signature malleability.
+An empty return value also occurs when the destination chain has not activated or implemented the precompile. This wrapper fails closed in either case, but it cannot distinguish an invalid signature from an unavailable precompile. Check target-chain support separately.
+
+WebAuthn needs more checks than the ECDSA operation itself, including client data, challenge, origin/RP ID and authenticator flags. Use an audited implementation, enforce replay protection, and validate the relying-party context.
 
 ## Fit under the gas cap
+
+This toy example bounds the number of items processed per call and avoids arithmetic overflow when calculating the batch end. It only marks work as complete; it is not a complete migration implementation.
 
 ```solidity
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.24;
 
 contract PagedMigration {
+    uint256 public immutable totalItems;
     uint256 public cursor;
     mapping(uint256 => bool) public migrated;
 
-    function migrate(uint256 total, uint256 maxItems) external {
-        uint256 i = cursor;
-        uint256 end = i + maxItems;
-        if (end > total) end = total;
-        for (; i < end; ++i) migrated[i] = true;
-        cursor = i;
+    constructor(uint256 totalItems_) {
+        totalItems = totalItems_;
+    }
+
+    function migrate(uint256 maxItems) external {
+        require(maxItems > 0, "zero batch");
+
+        uint256 start = cursor;
+        if (start >= totalItems) return;
+
+        uint256 remaining = totalItems - start;
+        uint256 count = maxItems < remaining ? maxItems : remaining;
+        uint256 end = start + count; // Safe: count <= totalItems - start.
+
+        for (uint256 i = start; i < end; ++i) {
+            migrated[i] = true;
+        }
+
+        cursor = end;
     }
 }
 ```
 
-(Access control is omitted to keep the example short.)
+A production migration must define authorization, the actual state changes, failure recovery and whether each item can be processed more than once. Batch size should be tested against realistic state and transaction costs.
 
 ## BPO forks
-| Fork | Date | Change |
-|------|------|--------|
+
+Blob Parameter Only (BPO) forks change blob parameters without introducing a broader set of protocol changes.
+
+| Fork | Mainnet date (UTC) | Change |
+|------|-------------------|--------|
 | BPO1 | 2025-12-09 | Blob parameters only |
 | BPO2 | 2026-01-07 | Blob parameters only |
 
@@ -71,12 +98,14 @@ contract PagedMigration {
 
 - Paginate any job that grows with data.
 - Check that a target chain has the P-256 precompile before relying on it.
+- Treat the transaction gas cap as a per-transaction limit, separate from the block gas limit.
 
 ## Sources
 
-- [EIP-7607: Fusaka meta](https://eips.ethereum.org/EIPS/eip-7607)
-- [EIP-7825: Transaction gas cap](https://eips.ethereum.org/EIPS/eip-7825)
+- [EIP-7607: Fusaka meta and activation schedule](https://eips.ethereum.org/EIPS/eip-7607)
+- [EIP-7825: Transaction gas limit cap](https://eips.ethereum.org/EIPS/eip-7825)
 - [EIP-7951: secp256r1 precompile](https://eips.ethereum.org/EIPS/eip-7951)
+- [EIP-7892: Blob Parameter Only hardforks](https://eips.ethereum.org/EIPS/eip-7892)
 
 ---
 [← Pectra](14-prague.md) · [Overview](../README.md) · [Next →](16-glamsterdam.md)

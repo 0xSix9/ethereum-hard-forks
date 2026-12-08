@@ -52,10 +52,10 @@ These pages cover the major Ethereum mainnet upgrade packages. Smaller follow-up
 
 | Upgrade | Status on 2026-12-08 | Developer angle |
 |---|---|---|
-| [Glamsterdam](forks/16-glamsterdam.md) | Testing on testnets; 2027-01-26 is a provisional, unofficial target | State-gas pricing, block-level access lists, ePBS |
-| [Hegotá](forks/17-hegota.md) | In planning; Q2 2027 is an unconfirmed target | FOCIL and frame transactions |
+| [Glamsterdam](forks/16-glamsterdam.md) | Hoodi testnet scheduled for Dec 15; Jan 26, 2027 is a pencilled-in, unofficial mainnet target | State-gas pricing, block-level access lists, ePBS |
+| [Hegotá](forks/17-hegota.md) | In planning; Q2 2027 is an unconfirmed target. FOCIL's inclusion is being reconsidered after the Dec 3 call | Frame transactions and account abstraction; FOCIL status is unsettled |
 
-Upgrade scope and activation dates can change. Check the linked official upgrade pages and EIPs before relying on future behavior.
+Upgrade scope and activation dates can change. Distinguish an official activation schedule from a target discussed in a developer meeting, and check the latest upgrade meta before relying on future behavior.
 
 ## Important changes for contract developers
 
@@ -74,7 +74,7 @@ Upgrade scope and activation dates can change. Check the linked official upgrade
 | Shanghai | `PUSH0`, validator withdrawals | Compiler targets and contract balance accounting |
 | Cancun | `TLOAD`, `TSTORE`, `MCOPY`, changed `SELFDESTRUCT` behavior | Transient state and changed redeployment assumptions |
 | Pectra | EIP-7702 | An EOA can delegate code execution |
-| Fusaka | Transaction gas cap and P-256 verification | Large operations and passkey-style signatures |
+| Fusaka | Transaction gas cap and P-256 verification | Large operations and passkey-style signature verification |
 
 ## Scope
 

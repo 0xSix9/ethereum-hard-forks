@@ -34,12 +34,12 @@ contract Dice {
 }
 ```
 
-For real value, use a VRF or a commit-reveal scheme.
+For real value, use a VRF or a commit-reveal scheme designed for the application's threat model.
 
 ## Key takeaways
 
 - Do not use `prevrandao` alone where money is at stake.
-- Prefer `block.timestamp` over counting blocks for durations.
+- Use `block.timestamp` for time-based conditions rather than assuming a fixed number of blocks equals a duration. Account for missed slots and avoid relying on exact timing.
 
 ## Sources
 
