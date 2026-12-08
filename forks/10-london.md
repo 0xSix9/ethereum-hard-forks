@@ -39,7 +39,7 @@ pragma solidity ^0.8.20;
 contract KeeperGate {
     uint256 public constant MAX_BASE_FEE = 30 gwei;
 
-    function harvest() external view returns (bool) {
+    function canHarvest() external view returns (bool) {
         require(block.basefee <= MAX_BASE_FEE, "too expensive now");
         return true;
     }
@@ -48,9 +48,9 @@ contract KeeperGate {
 
 **Reading the code:**
 
-- `block.basefee` is the base fee of the current block.
-- `require` allows `harvest` only when the fee is 30 gwei or less.
-- A **keeper** is a bot that calls such functions at a good time.
+- `block.basefee` is the current block's base fee, not the transaction's full effective gas price (which can also include a tip).
+- `canHarvest` is a read-only condition check. A keeper can query it off-chain, then submit a separate state-changing transaction when the condition is satisfied.
+- A **keeper** is an automation bot or service that submits transactions when specified on-chain conditions are met.
 
 ## Frontend and backend
 
