@@ -6,9 +6,9 @@
 
 ## In plain words
 
-Before this upgrade, a failing contract usually burned all the gas and gave no explanation. With `REVERT`, it can cancel its changes, return the unused gas and say **why** it failed.
+Before this upgrade, a failure that halted exceptionally (for example, through an invalid opcode) consumed the remaining gas available to that call frame. `REVERT` added a controlled failure path: it rolls back the frame's state changes, returns the unused gas and can return error data.
 
-`STATICCALL` adds a "look but don't touch" way to call another contract.
+`REVERT` does not invent an explanation by itself; the contract must provide the return data. `STATICCALL` adds a "look but don't touch" way to call another contract.
 
 ## Why it happened
 First half of the "Metropolis" upgrade: better developer tools and cryptography.
@@ -54,7 +54,7 @@ contract Errors {
 Custom errors are a later Solidity feature (0.8.4) built on `REVERT` data.
 
 ## Security
-`view` functions are called with `STATICCALL`, but a view can still return **inconsistent values during reentrancy**.
+Solidity uses `STATICCALL` for external calls to functions declared `view` or `pure` when targeting a compatible EVM. It prevents state changes in that call tree, but it does not guarantee that values observed during a reentrant flow are **consistent**.
 
 ## Key takeaways
 
