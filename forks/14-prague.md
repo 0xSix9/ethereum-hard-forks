@@ -6,9 +6,11 @@
 
 ## In plain words
 
-A normal wallet (**EOA**) is controlled by a private key and had no code. With EIP-7702 its owner can point it to a contract's code. The wallet can then do things like several actions in one transaction, while keeping the same address.
+A normal wallet (**EOA**) is controlled by a private key and traditionally has no contract code. With EIP-7702, its owner can authorize a delegation to contract code while keeping the same wallet address. That delegated code executes in the EOA's account context, including its storage and balance.
 
-The risk: pointing it to malicious code can cost you everything in it.
+If the delegated implementation includes batching logic, it can perform several actions in one transaction. EIP-7702 makes this design possible; it does **not** automatically add a batch function to every wallet.
+
+The risk: authorizing malicious delegated code can put the wallet's assets and permissions at risk.
 
 ## Why it happened
 Better wallet experience, better staking, and more room for rollups.
