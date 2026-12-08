@@ -15,9 +15,9 @@ Short definitions of words used across this repository.
 | **EIP** | Ethereum Improvement Proposal: a written proposal for a change or standard. |
 | **EOA** | Externally owned account: a wallet controlled by a private key. |
 | **EVM** | Ethereum Virtual Machine: the engine that runs contracts. |
-| **Gas** | The unit that measures the cost of execution. |
+| **Gas** | A unit for measuring EVM execution and resource use; it is not ETH. Transaction fees are paid in ETH and depend on gas used and the effective gas price. Blob transactions also pay a separate blob-gas fee. |
 | **Mainnet / testnet** | The real network / a practice network with no real value. |
-| **Nonce** | A counter that stops the same message or transaction from being used twice. |
+| **Nonce** | A context-specific counter. An EOA transaction nonce orders transactions and prevents replay; an app may use a separate nonce to prevent a signed message from being reused. |
 | **Opcode** | A single instruction of the EVM, such as `SLOAD`. |
 | **Precompile** | A built-in function available at a fixed address. |
 | **Proxy** | A contract that keeps the data and borrows code from another contract. |
