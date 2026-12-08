@@ -109,10 +109,10 @@ A production migration must define the real state changes, authorization, failur
 
 Blob Parameter Only (BPO) forks change blob parameters without introducing a broader set of protocol changes.
 
-| Fork | Mainnet date (UTC) | Change |
-|------|-------------------|--------|
-| BPO1 | 2025-12-09 | Blob parameters only |
-| BPO2 | 2026-01-07 | Blob parameters only |
+| Fork | Mainnet date (UTC) | Blob target / max | Meta EIP |
+|------|-------------------|------------------|----------|
+| BPO1 | 2025-12-09 | 10 / 15 | [EIP-8134](https://eips.ethereum.org/EIPS/eip-8134) |
+| BPO2 | 2026-01-07 | 14 / 21 | [EIP-8135](https://eips.ethereum.org/EIPS/eip-8135) |
 
 ## Key takeaways
 
@@ -126,6 +126,8 @@ Blob Parameter Only (BPO) forks change blob parameters without introducing a bro
 - [EIP-7825: Transaction gas limit cap](https://eips.ethereum.org/EIPS/eip-7825)
 - [EIP-7951: secp256r1 precompile](https://eips.ethereum.org/EIPS/eip-7951)
 - [EIP-7892: Blob Parameter Only hardforks](https://eips.ethereum.org/EIPS/eip-7892)
+- [EIP-8134: BPO1 meta and activation](https://eips.ethereum.org/EIPS/eip-8134)
+- [EIP-8135: BPO2 meta and activation](https://eips.ethereum.org/EIPS/eip-8135)
 - [EIP-7642](https://eips.ethereum.org/EIPS/eip-7642)
 - [EIP-7910](https://eips.ethereum.org/EIPS/eip-7910)
 - [EIP-7917](https://eips.ethereum.org/EIPS/eip-7917)
