@@ -1,10 +1,11 @@
 # Changelog
 
 ## 2026-12-08
-- Clarified Gas and nonce definitions, contract immutability and access-control wording, REVERT semantics, and EIP-7702 batching requirements.
-- Added the Cancun EVM-target requirement to the transient-storage example.
-- Made EVM target support explicitly compiler-version-specific, including the Solidity 0.9.0-develop removal of four legacy targets.
-- Made the Glamsterdam plain-language summary distinguish state-gas accounting from a universal gas-price increase.
+- Refined London’s keeper example to distinguish a read-only base-fee check from the state-changing transaction a keeper submits.
+- Added canonical BPO1/BPO2 metadata EIPs and blob target/max values to the Fusaka page.
+- Clarified Istanbul's compatibility wording and the Frontier gas takeaway.
+- Clarified that an EOA transaction nonce prevents duplicate acceptance on the same chain, while chain ID provides network binding.
+- Corrected the Solidity compiler documentation comparison: 0.9.0-develop is the current `latest` docs, with four legacy EVM targets dropped and the next four deprecated.
 - Made fork pages beginner friendly: plain-language introductions, code walkthroughs and a glossary.
 - Final audit: corrected EVM target deprecation status against Solidity 0.8.38-develop documentation.
 - Secured the Fusaka pagination example with an admin gate and a bounded batch size.
@@ -15,3 +16,5 @@
 - Added direct EIP links for grouped consensus and networking changes in Dencun, Pectra and Fusaka.
 - Updated README and topic index wording for the unresolved FOCIL/Hegotá status.
 - Previous: clarified Hegotá's FOCIL status after ACDE #250, distinguished the official Glamsterdam testnet schedule from the provisional mainnet target, hardened the Fusaka pagination example, and corrected the P-256 compatibility notes.
+
+---
