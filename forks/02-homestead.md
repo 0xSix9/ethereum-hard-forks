@@ -4,6 +4,12 @@
 |------|-------|------|
 | 2016-03-14 | 1,150,000 | [2](https://eips.ethereum.org/EIPS/eip-2), [7](https://eips.ethereum.org/EIPS/eip-7), [8](https://eips.ethereum.org/EIPS/eip-8) |
 
+## In plain words
+
+Imagine a notebook and an instruction book. `delegatecall` lets your contract borrow another contract's instructions but write in **its own** notebook.
+
+This is how upgradeable apps work: the notebook (**proxy**) stays at one address, and you swap the instruction book (**logic**). The example below shows the borrowing part only; its logic address cannot be swapped.
+
 ## Why it happened
 First planned upgrade: fix rough edges found after launch.
 
@@ -36,6 +42,14 @@ contract Proxy {
     }
 }
 ```
+
+**Reading the code:**
+
+- `Logic` holds the instructions: `set` writes to `value`.
+- `Proxy` stores the address of `Logic` when it is deployed.
+- `logic.delegatecall(...)` runs `set` using the storage of `Proxy`.
+- Result: `Proxy.value` changes, and `Logic.value` stays the same.
+- Both declare `value` first, because the EVM finds data by position (slot), not by name.
 
 ## Security
 - Different storage layouts between proxy and logic overwrite each other. Use standard slots (ERC-1967) in real proxies.

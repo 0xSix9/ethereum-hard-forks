@@ -2,6 +2,10 @@
 
 > **Status reviewed on 2026-12-08: in planning.** Ethereum.org lists Q2 2027 as the expected mainnet window, but no activation date is confirmed and the upgrade scope is being reconsidered.
 
+## In plain words
+
+This upgrade is still being discussed. The main idea to watch is making smart-wallet features part of Ethereum itself. Nothing here is something you can use today.
+
 ## Scope status
 
 The Ethereum.org Hegotá page (last updated 2026-10-16) still lists FOCIL and frame transactions as scheduled. However, the later ACDE #250 discussion on 2026-12-03 records that client representatives present agreed to remove FOCIL from the candidate scope. The same meeting did not reach a final scope decision and set further review over the following two weeks.

@@ -4,6 +4,10 @@
 |------|-------|------|
 | 2019-02-28 | 7,280,000 | [EIP-1013](https://eips.ethereum.org/EIPS/eip-1013), [EIP-1716](https://eips.ethereum.org/EIPS/eip-1716) |
 
+## In plain words
+
+Normally you only learn a contract's address from the order in which things are deployed. `CREATE2` lets you **calculate the address in advance**, like reserving a house number before building the house.
+
 ## Why two names
 Shortly before activation, researchers found that **EIP-1283** (cheaper `SSTORE`) would allow reentrancy within the 2,300 gas stipend. The fork was delayed, and Petersburg removed EIP-1283 at the same block.
 
@@ -42,6 +46,13 @@ contract Factory {
     }
 }
 ```
+
+**Reading the code:**
+
+- A **salt** is any 32-byte value you choose. A different salt gives a different address.
+- `deploy` creates a `Child` using that salt.
+- `predict` calculates the same address without deploying anything.
+- The address depends on the factory, the salt and the child's creation code, including `owner`.
 
 ## Security
 - Anyone may be able to deploy to a predicted address first if the salt does not bind to the user.

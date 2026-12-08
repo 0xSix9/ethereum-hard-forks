@@ -10,6 +10,10 @@
 
 The Ethereum Foundation's December 1 announcement confirms the Sepolia and Hoodi schedules and explicitly leaves mainnet activation as TBD. The January 26, 2027 date was discussed as a conditional target at ACDE #250 on December 3; it depends on a successful Hoodi fork and must not be presented as a confirmed date.
 
+## In plain words
+
+This is the next upgrade and it is **not on mainnet yet**. For app developers the biggest change is price: creating new data on Ethereum is planned to cost much more. Code or bots that use fixed gas numbers may stop working.
+
 ## Headline features
 
 - [EIP-7732](https://eips.ethereum.org/EIPS/eip-7732): enshrined proposer-builder separation (ePBS).

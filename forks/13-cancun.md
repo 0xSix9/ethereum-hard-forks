@@ -4,6 +4,10 @@
 |------|-------|------|
 | 2024-03-13 | 19,426,587 | [EIP-7569](https://eips.ethereum.org/EIPS/eip-7569) |
 
+## In plain words
+
+Two ideas matter most. **Blobs** are a cheaper place for layer 2 networks to publish their data. **Transient storage** is a sticky note that is thrown away when the transaction ends: cheaper than writing in the permanent notebook.
+
 ## Why it happened
 
 Dencun introduced blob transactions to reduce data-availability costs for rollups, alongside EVM and consensus-layer changes.
@@ -44,6 +48,12 @@ abstract contract TransientGuard {
     }
 }
 ```
+
+**Reading the code:**
+
+- A **modifier** is a check wrapped around a function. `_;` is where the function body runs.
+- `tload` reads the sticky note. If it is already set, someone is re-entering, so the call is cancelled.
+- `tstore(slot, 1)` locks, and `tstore(slot, 0)` unlocks.
 
 ## Security and compatibility
 

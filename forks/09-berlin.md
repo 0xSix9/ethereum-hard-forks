@@ -4,6 +4,10 @@
 |------|-------|------|
 | 2021-04-15 | 12,244,000 | [2565](https://eips.ethereum.org/EIPS/eip-2565), [2718](https://eips.ethereum.org/EIPS/eip-2718), [2929](https://eips.ethereum.org/EIPS/eip-2929), [2930](https://eips.ethereum.org/EIPS/eip-2930) |
 
+## In plain words
+
+The first time a transaction reads a piece of data is expensive (**cold**). Reading it again in the same transaction is cheap (**warm**). It is like fetching a file from the archive: afterwards it is already on your desk.
+
 ## Why it happened
 State access was still underpriced, which left room for denial-of-service attacks.
 
@@ -38,6 +42,12 @@ contract Rewards {
     }
 }
 ```
+
+**Reading the code:**
+
+- `uint256 r = rate;` copies the saved number into a temporary variable once.
+- The loop uses `r`, so it does not read `rate` from storage every time.
+- The longer the `users` list, the more gas it costs. Very long lists can fail.
 
 (Access control is omitted to keep the example short.)
 

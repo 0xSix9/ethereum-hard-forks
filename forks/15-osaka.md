@@ -4,6 +4,10 @@
 |------|-------|------|
 | 2025-12-03 | 23,935,694 | [EIP-7607](https://eips.ethereum.org/EIPS/eip-7607) |
 
+## In plain words
+
+Three things to take away. Nodes now only need to check samples of blob data. A single transaction has a maximum gas size, so huge jobs must be split into steps. And contracts can cheaply verify the kind of signature used by phone and laptop **passkeys**.
+
 ## Why it happened
 
 Scale blob data safely and set limits needed for a higher gas limit.
@@ -42,6 +46,13 @@ contract P256 {
     }
 }
 ```
+
+**Reading the code:**
+
+- `hash` is the fingerprint of the signed message.
+- `r` and `s` are the signature, `x` and `y` are the public key.
+- `address(0x100)` is a **precompile**: a function built into Ethereum.
+- The result is `true` only if the precompile answers with the number 1.
 
 An empty return value also occurs when the destination chain has not activated or implemented the precompile. This wrapper fails closed in either case, but it cannot distinguish an invalid signature from an unavailable precompile. Check target-chain support separately.
 

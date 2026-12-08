@@ -4,6 +4,12 @@
 |------|-------|------|
 | 2017-10-16 | 4,370,000 | [EIP-609](https://eips.ethereum.org/EIPS/eip-609) |
 
+## In plain words
+
+Before this upgrade, a failing contract usually burned all the gas and gave no explanation. With `REVERT`, it can cancel its changes, return the unused gas and say **why** it failed.
+
+`STATICCALL` adds a "look but don't touch" way to call another contract.
+
 ## Why it happened
 First half of the "Metropolis" upgrade: better developer tools and cryptography.
 
@@ -38,6 +44,12 @@ contract Errors {
     }
 }
 ```
+
+**Reading the code:**
+
+- `error Insufficient(...)` defines a named error with two numbers.
+- `spend` cancels with that error when there is not enough.
+- `trySpend` calls `spend(1, 2)`, which must fail, and catches the error data instead of failing too.
 
 Custom errors are a later Solidity feature (0.8.4) built on `REVERT` data.
 

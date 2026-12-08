@@ -1,6 +1,7 @@
 # Changelog
 
 ## 2026-12-08
+- Made fork pages beginner friendly: plain-language introductions, code walkthroughs and a glossary.
 - Final audit: corrected EVM target deprecation status against Solidity 0.8.38-develop documentation.
 - Secured the Fusaka pagination example with an admin gate and a bounded batch size.
 - Added EIP-7951 gas cost and low-s signature-malleability guidance.

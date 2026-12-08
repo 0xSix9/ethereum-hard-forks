@@ -4,6 +4,10 @@
 |------|-------|------|
 | 2022-09-15 | 15,537,394 | [3675](https://eips.ethereum.org/EIPS/eip-3675), [4399](https://eips.ethereum.org/EIPS/eip-4399) |
 
+## In plain words
+
+Ethereum changed how it agrees on new blocks. Instead of miners competing with computing power (**Proof of Work**), validators lock up ETH as a deposit (**Proof of Stake**). For most contracts nothing broke.
+
 ## Why it happened
 Replace energy-hungry Proof of Work with Proof of Stake.
 
@@ -33,6 +37,13 @@ contract Dice {
     }
 }
 ```
+
+**Reading the code:**
+
+- `block.prevrandao` is a random-looking value supplied by the beacon chain.
+- `keccak256` mixes it with the caller's address into a large number.
+- `% 6 + 1` turns that number into 1 to 6.
+- It looks random, but it is not safe when money depends on the result.
 
 For real value, use a VRF or a commit-reveal scheme designed for the application's threat model.
 

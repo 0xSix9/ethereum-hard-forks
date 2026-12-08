@@ -4,6 +4,12 @@
 |------|-------|------|
 | 2019-12-08 | 9,069,000 | [EIP-1679](https://eips.ethereum.org/EIPS/eip-1679) |
 
+## In plain words
+
+Prices of some EVM actions went up. Old contracts cannot be edited, so a few that had only just enough gas to work suddenly stopped working.
+
+The lesson: **never assume gas prices stay the same.**
+
 ## Why it happened
 
 The upgrade repriced operations to better reflect their cost to nodes, while also improving support for privacy and scaling tools.
@@ -40,6 +46,12 @@ contract Payer {
     }
 }
 ```
+
+**Reading the code:**
+
+- `payOld` uses `transfer`, which gives the receiver only 2,300 gas.
+- `pay` uses `call`, which passes along far more gas.
+- `require(ok, ...)` cancels the transaction if the payment failed.
 
 Forwarding gas is not, by itself, reentrancy protection. If a payout function also updates contract state, apply checks-effects-interactions and/or an appropriate reentrancy guard before making the external call.
 

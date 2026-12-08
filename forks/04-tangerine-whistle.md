@@ -4,6 +4,12 @@
 |------|-------|------|
 | 2016-10-18 | 2,463,000 | [EIP-150](https://eips.ethereum.org/EIPS/eip-150) |
 
+## In plain words
+
+Some actions made the network's computers work hard but cost very little, so attackers repeated them to slow everything down. This upgrade raised their price.
+
+It also added a safety rule: when one contract calls another, it always keeps a small part of the gas (1/64) for itself, so it can still react after the call.
+
 ## Why it happened
 
 Attackers were stressing the network with operations that were cheap in gas but expensive for nodes to execute.
@@ -41,6 +47,13 @@ contract Relayer {
     }
 }
 ```
+
+**Reading the code:**
+
+- `target` is the contract to call and `data` says which function to run.
+- `{gas: requestedGas}` asks to give the call up to that much gas.
+- `success` is `false` if the call failed. The transaction does not stop by itself.
+- `emit CallResult` records what happened so apps can see it.
 
 This is an illustration of call-gas behavior, not a production relayer. A real relayer also needs an explicit policy for failed calls, access control where appropriate, and replay protection for signed requests.
 

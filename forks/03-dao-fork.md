@@ -4,6 +4,14 @@
 |------|-------|------|
 | 2016-07-20 | 1,920,000 | [EIP-779](https://eips.ethereum.org/EIPS/eip-779) |
 
+## In plain words
+
+Picture a shared money box with a notebook of who owns what. When you ask for your money, the box **pays first and updates the notebook afterwards**.
+
+An attacker built a contract that asked again the moment it received money. The notebook was not updated yet, so the box paid again, and again. This is called **reentrancy**.
+
+The rule to remember: **update the notebook first, then pay.**
+
 ## Why it happened
 The DAO was a large on-chain investment fund. An attacker exploited **reentrancy**: the contract sent ETH before updating the balance, so the receiver could call `withdraw` again and again.
 
@@ -45,13 +53,16 @@ contract Safe {
 }
 ```
 
-## Lessons
-- Follow **checks-effects-interactions**, or use a reentrancy guard.
-- Reentrancy can cross functions and contracts, and can be read-only.
+**Reading the code:**
+
+- In `Vulnerable.withdraw`, the contract reads your balance, sends the ETH, and only then sets the balance to 0.
+- Sending ETH to a contract runs that contract's code. That code can call `withdraw` again while your balance is still unchanged.
+- In `Safe.withdraw`, the balance is set to 0 **before** sending. A second call finds 0 and gets nothing.
 
 ## Key takeaways
 
-- Update state before external calls.
+- Follow **checks-effects-interactions** (update state before external calls), or use a reentrancy guard.
+- Reentrancy can cross functions and contracts, and can be read-only.
 - Review every path that shares the same state, not only the function making the call.
 - An irregular state change is an exception, not a recovery plan.
 

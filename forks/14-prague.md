@@ -4,6 +4,12 @@
 |------|-------|------|
 | 2025-05-07 | 22,431,084 | [EIP-7600](https://eips.ethereum.org/EIPS/eip-7600) |
 
+## In plain words
+
+A normal wallet (**EOA**) is controlled by a private key and had no code. With EIP-7702 its owner can point it to a contract's code. The wallet can then do things like several actions in one transaction, while keeping the same address.
+
+The risk: pointing it to malicious code can cost you everything in it.
+
 ## Why it happened
 Better wallet experience, better staking, and more room for rollups.
 
@@ -34,6 +40,12 @@ contract Delegation {
     }
 }
 ```
+
+**Reading the code:**
+
+- A delegated wallet's code is exactly 23 bytes: the marker `ef0100` and a 20-byte address.
+- `account.code` reads the code at an address.
+- The function checks the length and the three marker bytes.
 
 ## Security
 - `require(tx.origin == msg.sender)` no longer means "no code involved".

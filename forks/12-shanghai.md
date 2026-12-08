@@ -4,6 +4,10 @@
 |------|-------|------|
 | 2023-04-12 | 17,034,870 | [3651](https://eips.ethereum.org/EIPS/eip-3651), [3855](https://eips.ethereum.org/EIPS/eip-3855), [3860](https://eips.ethereum.org/EIPS/eip-3860), [4895](https://eips.ethereum.org/EIPS/eip-4895) |
 
+## In plain words
+
+People who had locked ETH to secure the network could finally take it out. That ETH simply appears in the receiving address, without running any code there. A small new instruction, `PUSH0`, also made contracts slightly cheaper.
+
 ## Why it happened
 
 Stakers needed a way to withdraw validator balances, alongside several EVM improvements.
@@ -59,6 +63,13 @@ contract CreditLedger {
     }
 }
 ```
+
+**Reading the code:**
+
+- `credit` records how much each user deposited.
+- `totalLiabilities` is everything the contract owes.
+- `withdraw` lowers the records first, then sends the ETH.
+- The contract may hold more ETH than it owes, so the check uses `>=`.
 
 The example is intentionally small. Production accounting must also define how donations, forced ETH, fees and other liabilities are handled.
 

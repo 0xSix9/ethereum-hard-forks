@@ -6,7 +6,7 @@ _Last reviewed: 2026-12-08_
 
 ## Start here
 
-1. New to the topic? Read [What is a hard fork?](basics/what-is-a-hard-fork.md).
+1. New to the topic? Read [What is a hard fork?](basics/what-is-a-hard-fork.md) and keep the [glossary](basics/glossary.md) open. Every fork page starts with an **In plain words** section.
 2. Want the history? Follow the mainnet upgrades below in chronological order.
 3. Looking for one subject? Use the [topic index](guides/by-topic.md).
 4. Choosing a compiler target? Read the [EVM versions guide](guides/evm-versions.md).

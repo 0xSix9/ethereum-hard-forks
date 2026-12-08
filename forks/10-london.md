@@ -4,6 +4,10 @@
 |------|-------|------|
 | 2021-08-05 | 12,965,000 | [1559](https://eips.ethereum.org/EIPS/eip-1559), [3198](https://eips.ethereum.org/EIPS/eip-3198), [3529](https://eips.ethereum.org/EIPS/eip-3529), [3541](https://eips.ethereum.org/EIPS/eip-3541), [3554](https://eips.ethereum.org/EIPS/eip-3554) |
 
+## In plain words
+
+Before, users guessed a fee and often overpaid. London introduced a **base fee** set by the protocol from how busy the network is, plus an optional **tip**. The base fee is destroyed (burned) and the tip goes to the block producer.
+
 ## Why it happened
 
 The first-price gas auction made fees hard to predict.
@@ -41,6 +45,12 @@ contract KeeperGate {
     }
 }
 ```
+
+**Reading the code:**
+
+- `block.basefee` is the base fee of the current block.
+- `require` allows `harvest` only when the fee is 30 gwei or less.
+- A **keeper** is a bot that calls such functions at a good time.
 
 ## Frontend and backend
 

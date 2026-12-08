@@ -4,6 +4,12 @@
 |------|------------|-------------|
 | 2015-07-30 | Mainnet genesis (block 0) | [Homestead](02-homestead.md) |
 
+## In plain words
+
+Think of Ethereum as one shared computer that thousands of people run together. Frontier is the day it was switched on.
+
+You can put a small program on it, called a **smart contract**. Anyone can use it, and nobody can quietly change it. Each step the computer performs costs a fee called **gas**, so nobody can run a program forever for free.
+
 ## Why it happened
 
 This was the launch of Ethereum mainnet: a deliberately bare release for developers and miners.
@@ -35,6 +41,12 @@ contract Counter {
     }
 }
 ```
+
+**Reading the code:**
+
+- `uint256 public count;` is a number saved on the blockchain. `public` lets anyone read it.
+- `increment()` adds 1. `external` means it is called from outside the contract.
+- Calling it changes saved data, so the caller sends a transaction and pays gas.
 
 ## Key takeaways
 

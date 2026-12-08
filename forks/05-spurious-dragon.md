@@ -4,6 +4,12 @@
 |------|-------|------|
 | 2016-11-22 | 2,675,000 | [155](https://eips.ethereum.org/EIPS/eip-155), [160](https://eips.ethereum.org/EIPS/eip-160), [161](https://eips.ethereum.org/EIPS/eip-161), [170](https://eips.ethereum.org/EIPS/eip-170) |
 
+## In plain words
+
+After the DAO split there were two chains, and a payment signed for one could be copied to the other. Adding a **chain ID** to the signature fixed this, like writing the bank's name on a cheque.
+
+This upgrade also limited how big a contract can be.
+
 ## Why it happened
 
 Second response to the spam attacks, plus replay problems between Ethereum and Ethereum Classic.
@@ -35,6 +41,12 @@ contract Domain {
     }
 }
 ```
+
+**Reading the code:**
+
+- A **domain separator** is a fingerprint of where a signature is meant to be used.
+- It mixes the app name, version, chain ID and this contract's address.
+- This is only one part of EIP-712. A real app also signs the message itself, with a nonce, and verifies the signature.
 
 ## Hitting the size limit?
 
