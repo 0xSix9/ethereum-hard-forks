@@ -1,6 +1,10 @@
 # Changelog
 
 ## 2026-12-08
+- Clarified Gas and nonce definitions, contract immutability and access-control wording, REVERT semantics, and EIP-7702 batching requirements.
+- Added the Cancun EVM-target requirement to the transient-storage example.
+- Made EVM target support explicitly compiler-version-specific, including the Solidity 0.9.0-develop removal of four legacy targets.
+- Made the Glamsterdam plain-language summary distinguish state-gas accounting from a universal gas-price increase.
 - Made fork pages beginner friendly: plain-language introductions, code walkthroughs and a glossary.
 - Final audit: corrected EVM target deprecation status against Solidity 0.8.38-develop documentation.
 - Secured the Fusaka pagination example with an admin gate and a bounded batch size.
