@@ -36,5 +36,16 @@ contract Domain {
 ## Hitting the size limit?
 Move logic into external libraries, split contracts, use custom errors, or use proxies. Check with `forge build --sizes`.
 
+## Key takeaways
+
+- Bind off-chain signatures to chain ID and verifying contract, and add a nonce.
+- Watch contract size early in development.
+
+## Sources
+
+- [EIP-155: Replay protection](https://eips.ethereum.org/EIPS/eip-155)
+- [EIP-170: Contract code size limit](https://eips.ethereum.org/EIPS/eip-170)
+- [EIP-607: Spurious Dragon meta](https://eips.ethereum.org/EIPS/eip-607)
+
 ---
 [← Tangerine Whistle](04-tangerine-whistle.md) · [Overview](../README.md) · [Next →](06-byzantium.md)

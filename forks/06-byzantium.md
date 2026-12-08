@@ -44,5 +44,16 @@ Custom errors are a later Solidity feature (0.8.4) built on `REVERT` data.
 ## Security
 `view` functions are called with `STATICCALL`, but a view can still return **inconsistent values during reentrancy**.
 
+## Key takeaways
+
+- Return useful revert data and handle it in callers.
+- `STATICCALL` blocks state changes, not stale or inconsistent reads.
+
+## Sources
+
+- [EIP-609: Byzantium meta](https://eips.ethereum.org/EIPS/eip-609)
+- [EIP-140: REVERT](https://eips.ethereum.org/EIPS/eip-140)
+- [EIP-214: STATICCALL](https://eips.ethereum.org/EIPS/eip-214)
+
 ---
 [← Spurious Dragon](05-spurious-dragon.md) · [Overview](../README.md) · [Next →](07-constantinople.md)

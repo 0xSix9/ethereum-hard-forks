@@ -32,5 +32,16 @@ contract Counter {
 }
 ```
 
+## Key takeaways
+
+- Contract code is immutable unless you design upgradeability.
+- Storage is persistent and expensive; keep on-chain state small.
+- Every operation costs gas, so avoid unbounded loops.
+
+## Sources
+
+- [Ethereum fork timeline](https://ethereum.org/ethereum-forks/)
+- [EELS protocol history](https://steel.ethereum.foundation/docs/execution-specs/specs/protocol_history/)
+
 ---
 [Overview](../README.md) · [Next: Homestead →](02-homestead.md)

@@ -43,5 +43,16 @@ Send `maxFeePerGas` and `maxPriorityFeePerGas` instead of a single `gasPrice`.
 | Arrow Glacier | 2021-12-09 | 13,773,000 | [4345](https://eips.ethereum.org/EIPS/eip-4345) |
 | Gray Glacier | 2022-06-30 | 15,050,000 | [5133](https://eips.ethereum.org/EIPS/eip-5133) |
 
+## Key takeaways
+
+- Do not design economics around gas refunds.
+- `block.basefee` is the current block's value, not a forecast.
+
+## Sources
+
+- [EIP-1559: Fee market](https://eips.ethereum.org/EIPS/eip-1559)
+- [EIP-3529: Reduction in refunds](https://eips.ethereum.org/EIPS/eip-3529)
+- [EIP-3198: BASEFEE](https://eips.ethereum.org/EIPS/eip-3198)
+
 ---
 [← Berlin](09-berlin.md) · [Overview](../README.md) · [Next →](11-paris-merge.md)

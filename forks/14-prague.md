@@ -41,5 +41,16 @@ contract Delegation {
 - A delegate contract needs its own access control and replay protection.
 - Signing a delegation to an unknown contract can hand over the whole account.
 
+## Key takeaways
+
+- Do not use code length or `tx.origin` as a security boundary.
+- Show users clearly what they delegate to.
+
+## Sources
+
+- [EIP-7600: Pectra meta](https://eips.ethereum.org/EIPS/eip-7600)
+- [EIP-7702: Set EOA account code](https://eips.ethereum.org/EIPS/eip-7702)
+- [EIP-2935: Historical block hashes](https://eips.ethereum.org/EIPS/eip-2935)
+
 ---
 [← Dencun](13-cancun.md) · [Overview](../README.md) · [Next →](15-osaka.md)

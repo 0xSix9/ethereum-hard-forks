@@ -51,6 +51,11 @@ abstract contract TransientGuard {
 - `TSTORE` is cheap enough to execute within the 2,300-gas stipend. Therefore, the old assumption that `transfer` prevents reentrancy is unsafe.
 - After EIP-6780, `SELFDESTRUCT` does not delete code or storage for a contract that existed before the current transaction. The old cross-transaction `CREATE2` destroy-and-redeploy upgrade pattern no longer works. A contract created and self-destructed in the same transaction retains the earlier behavior.
 
+## Key takeaways
+
+- Clear transient locks when the guarded section ends.
+- Do not plan upgrades around `SELFDESTRUCT`.
+
 ## Sources
 
 - [EIP-1153: Transient storage opcodes](https://eips.ethereum.org/EIPS/eip-1153)

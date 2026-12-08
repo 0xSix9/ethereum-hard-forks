@@ -49,5 +49,16 @@ contract Safe {
 - Follow **checks-effects-interactions**, or use a reentrancy guard.
 - Reentrancy can cross functions and contracts, and can be read-only.
 
+## Key takeaways
+
+- Update state before external calls.
+- Review every path that shares the same state, not only the function making the call.
+- An irregular state change is an exception, not a recovery plan.
+
+## Sources
+
+- [EIP-779: DAO Fork](https://eips.ethereum.org/EIPS/eip-779)
+- [EELS protocol history](https://steel.ethereum.foundation/docs/execution-specs/specs/protocol_history/)
+
 ---
 [← Homestead](02-homestead.md) · [Overview](../README.md) · [Next →](04-tangerine-whistle.md)

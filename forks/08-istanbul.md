@@ -47,6 +47,11 @@ Forwarding gas is not, by itself, reentrancy protection. If a payout function al
 
 [EIP-2384](https://eips.ethereum.org/EIPS/eip-2384) delayed the difficulty bomb; it did not introduce an EVM change for application contracts.
 
+## Key takeaways
+
+- Do not rely on the 2,300 gas stipend.
+- Pair `call` with reentrancy protection.
+
 ## Sources
 
 - [EIP-1679: Istanbul hardfork meta](https://eips.ethereum.org/EIPS/eip-1679)

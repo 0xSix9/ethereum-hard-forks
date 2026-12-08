@@ -41,5 +41,16 @@ contract Rewards {
 
 (Access control is omitted to keep the example short.)
 
+## Key takeaways
+
+- Cache repeated storage reads.
+- Gas for the same function can differ depending on what was accessed earlier.
+
+## Sources
+
+- [EIP-2929: State access gas costs](https://eips.ethereum.org/EIPS/eip-2929)
+- [EIP-2718: Typed transaction envelope](https://eips.ethereum.org/EIPS/eip-2718)
+- [EIP-2930: Access lists](https://eips.ethereum.org/EIPS/eip-2930)
+
 ---
 [← Istanbul](08-istanbul.md) · [Overview](../README.md) · [Next →](10-london.md)

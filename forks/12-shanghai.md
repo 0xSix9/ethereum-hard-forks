@@ -62,6 +62,11 @@ contract CreditLedger {
 
 The example is intentionally small. Production accounting must also define how donations, forced ETH, fees and other liabilities are handled.
 
+## Key takeaways
+
+- Pin `evmVersion` for every target chain.
+- Never require the ETH balance to equal internal accounting.
+
 ## Sources
 
 - [EIP-4895: Beacon chain push withdrawals as operations](https://eips.ethereum.org/EIPS/eip-4895)

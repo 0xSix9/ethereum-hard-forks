@@ -67,5 +67,16 @@ contract PagedMigration {
 | BPO1 | 2025-12-09 | Blob parameters only |
 | BPO2 | 2026-01-07 | Blob parameters only |
 
+## Key takeaways
+
+- Paginate any job that grows with data.
+- Check that a target chain has the P-256 precompile before relying on it.
+
+## Sources
+
+- [EIP-7607: Fusaka meta](https://eips.ethereum.org/EIPS/eip-7607)
+- [EIP-7825: Transaction gas cap](https://eips.ethereum.org/EIPS/eip-7825)
+- [EIP-7951: secp256r1 precompile](https://eips.ethereum.org/EIPS/eip-7951)
+
 ---
 [← Pectra](14-prague.md) · [Overview](../README.md) · [Next →](16-glamsterdam.md)

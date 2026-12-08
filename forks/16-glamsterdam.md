@@ -6,7 +6,7 @@
 |---------|------------|-------|
 | Sepolia | 2026-10-06 | Active |
 | Hoodi | 2026-12-15 19:12:24 | Scheduled |
-| Mainnet | TBD | No activation date announced |
+| Mainnet | 2027-01-26 (provisional) | Reported target, depends on Hoodi; not officially announced |
 
 The Hoodi schedule above follows the Ethereum Foundation announcement of 2026-12-01. It supersedes the earlier Hoodi schedule that was postponed in October.
 
@@ -76,6 +76,7 @@ The example is illustrative: the risk depends on the target call, its state acce
 
 ## Sources
 
+- [CryptoTimes: provisional mainnet target (2026-12-08)](https://www.cryptotimes.io/2026/12/08/ethereums-next-upgrade-targets-january-2027-after-hoodi-testnet-plan/)
 - [Ethereum Foundation: Glamsterdam Hoodi Testnet Reschedule (2026-12-01)](https://blog.ethereum.org/en/2026/12/01/glamsterdam-hoodi-reschedule)
 - [EIP-7773: Glamsterdam upgrade meta](https://eips.ethereum.org/EIPS/eip-7773)
 - [EIP-8037: State Creation Gas Cost Increase](https://eips.ethereum.org/EIPS/eip-8037)

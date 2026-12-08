@@ -42,5 +42,17 @@ contract Proxy {
 - `ecrecover` still accepts high-`s` signatures, so signatures can be malleable. Use a vetted ECDSA library.
 - Never `delegatecall` an address the user controls.
 
+## Key takeaways
+
+- Proxy and implementation must share a compatible storage layout.
+- Only `delegatecall` into code you trust.
+- Constructors of the implementation do not initialize proxy storage.
+
+## Sources
+
+- [EIP-606: Homestead meta](https://eips.ethereum.org/EIPS/eip-606)
+- [EIP-2: Homestead changes](https://eips.ethereum.org/EIPS/eip-2)
+- [EIP-7: DELEGATECALL](https://eips.ethereum.org/EIPS/eip-7)
+
 ---
 [← Frontier](01-frontier.md) · [Overview](../README.md) · [Next →](03-dao-fork.md)

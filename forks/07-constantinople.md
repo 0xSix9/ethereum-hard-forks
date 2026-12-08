@@ -47,5 +47,16 @@ contract Factory {
 - Anyone may be able to deploy to a predicted address first if the salt does not bind to the user.
 - Do not use code size or code hash alone as an identity check.
 
+## Key takeaways
+
+- Include the user or their parameters in the `CREATE2` salt or initcode.
+- A predicted address can receive funds before any code exists there.
+
+## Sources
+
+- [EIP-1014: CREATE2](https://eips.ethereum.org/EIPS/eip-1014)
+- [EIP-1716: Petersburg meta](https://eips.ethereum.org/EIPS/eip-1716)
+- [EIP-1283: Net gas metering (removed)](https://eips.ethereum.org/EIPS/eip-1283)
+
 ---
 [← Byzantium](06-byzantium.md) · [Overview](../README.md) · [Next →](08-istanbul.md)

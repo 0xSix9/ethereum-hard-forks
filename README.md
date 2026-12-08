@@ -8,7 +8,23 @@ _Last reviewed: 2026-12-08_
 
 1. New to the topic? Read [What is a hard fork?](basics/what-is-a-hard-fork.md).
 2. Want the history? Follow the mainnet upgrades below in chronological order.
-3. Choosing a compiler target? Read the [EVM versions guide](guides/evm-versions.md).
+3. Looking for one subject? Use the [topic index](guides/by-topic.md).
+4. Choosing a compiler target? Read the [EVM versions guide](guides/evm-versions.md).
+
+## Timeline
+
+```mermaid
+timeline
+    2015 : Frontier
+    2016 : Homestead : DAO Fork : Tangerine Whistle : Spurious Dragon
+    2017 : Byzantium
+    2019 : Constantinople and Petersburg : Istanbul
+    2021 : Berlin : London
+    2022 : Paris (The Merge)
+    2023 : Shapella
+    2024 : Dencun
+    2025 : Pectra : Fusaka
+```
 
 ## Mainnet upgrades
 
@@ -36,7 +52,7 @@ These pages cover the major Ethereum mainnet upgrade packages. Smaller follow-up
 
 | Upgrade | Status on 2026-12-08 | Developer angle |
 |---|---|---|
-| [Glamsterdam](forks/16-glamsterdam.md) | Testing on testnets; mainnet date not set | State-gas pricing, block-level access lists, ePBS |
+| [Glamsterdam](forks/16-glamsterdam.md) | Testing on testnets; 2027-01-26 is a provisional, unofficial target | State-gas pricing, block-level access lists, ePBS |
 | [Hegotá](forks/17-hegota.md) | In planning; Q2 2027 is an unconfirmed target | FOCIL and frame transactions |
 
 Upgrade scope and activation dates can change. Check the linked official upgrade pages and EIPs before relying on future behavior.

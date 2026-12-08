@@ -48,6 +48,11 @@ This is an illustration of call-gas behavior, not a production relayer. A real r
 
 **Gas griefing:** decide what the parent contract should do if a subcall runs out of gas or returns failure. Do not silently treat an unsuccessful call as a successful operation.
 
+## Key takeaways
+
+- Check the result of every low-level call.
+- A requested gas amount is a cap, not a guarantee.
+
 ## Sources
 
 - [EIP-150: Gas cost changes for IO-heavy operations](https://eips.ethereum.org/EIPS/eip-150)

@@ -36,5 +36,15 @@ contract Dice {
 
 For real value, use a VRF or a commit-reveal scheme.
 
+## Key takeaways
+
+- Do not use `prevrandao` alone where money is at stake.
+- Prefer `block.timestamp` over counting blocks for durations.
+
+## Sources
+
+- [EIP-3675: Proof of Stake](https://eips.ethereum.org/EIPS/eip-3675)
+- [EIP-4399: PREVRANDAO](https://eips.ethereum.org/EIPS/eip-4399)
+
 ---
 [← London](10-london.md) · [Overview](../README.md) · [Next →](12-shanghai.md)
