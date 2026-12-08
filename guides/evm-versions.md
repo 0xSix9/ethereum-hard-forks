@@ -4,38 +4,44 @@ The Solidity compiler's `evmVersion` setting selects the EVM rules and features 
 
 It is **not** the Solidity compiler version and it does not upgrade the destination network. The compiler version is selected separately (for example, `solc 0.8.30`); the EVM target controls which EVM-era features the compiler may use.
 
-## Current Solidity compiler targets
+## Compiler target status depends on the compiler release
 
-This table follows the online Solidity compiler documentation (0.8.38-develop) as reviewed on 2026-12-08. A project's actual support depends on its pinned `solc` release, so check that release's documentation before changing the target.
+The status of an old EVM target is version-specific. These references were checked on 2026-12-08:
 
-| `evmVersion` | Support status in current docs | Compiler-relevant change |
+- The Solidity `latest` compiler guide identifies itself as **0.8.37-develop** and marks the older targets below as **support deprecated**.
+- The Solidity **0.9.0-develop** breaking-changes page says `homestead`, `tangerineWhistle`, `spuriousDragon` and `byzantium` are no longer supported; the CLI and Standard JSON interfaces reject them.
+- The 0.9.0-develop compiler target list still includes `constantinople` through `berlin`.
+
+So do not describe these statuses as universal across compiler versions. Always check the documentation for the exact `solc` release pinned by your project.
+
+| `evmVersion` | Solidity 0.8.37-develop guide | Solidity 0.9.0-develop |
 |---|---|---|
-| `homestead` | Support deprecated | Oldest EVM target |
-| `tangerineWhistle` | Support deprecated | Higher account-access costs and the 63/64 call-gas rule |
-| `spuriousDragon` | Support deprecated | Higher `EXP` gas cost |
-| `byzantium` | Support deprecated | `REVERT`, `STATICCALL`, and return-data opcodes |
-| `constantinople` | Support deprecated | `CREATE2`, `EXTCODEHASH`, `SHL`, `SHR`, `SAR` |
-| `petersburg` | Support deprecated | Same compiler behavior as Constantinople |
-| `istanbul` | Support deprecated | `CHAINID` and `SELFBALANCE` |
-| `berlin` | Support deprecated | Cold/warm access gas schedule affects gas estimates and optimization |
-| `london` | Supported | `block.basefee` / `BASEFEE` |
-| `paris` | Supported | `block.prevrandao`; changes the semantics of the old `DIFFICULTY` value |
-| `shanghai` | Supported | `PUSH0` |
-| `cancun` | Supported | `blobhash`, `block.blobbasefee`, `MCOPY`, `TLOAD`, `TSTORE` |
-| `prague` | Supported | No additional compiler-specific built-in is listed in the current compiler docs |
-| `osaka` | Default in current docs | `clz` built-in for inline assembly |
-| `amsterdam` | Experimental | `block.slotnum` / `slotnum()` |
+| `homestead` | Support deprecated | Removed; compiler rejects it |
+| `tangerineWhistle` | Support deprecated | Removed; compiler rejects it |
+| `spuriousDragon` | Support deprecated | Removed; compiler rejects it |
+| `byzantium` | Support deprecated | Removed; compiler rejects it |
+| `constantinople` | Support deprecated | Still listed as a target |
+| `petersburg` | Support deprecated | Still listed as a target |
+| `istanbul` | Support deprecated | Still listed as a target |
+| `berlin` | Support deprecated | Still listed as a target |
+| `london` | Listed | Listed |
+| `paris` | Listed | Listed |
+| `shanghai` | Listed | Listed |
+| `cancun` | Listed | Listed |
+| `prague` | Listed | Listed |
+| `osaka` | Default | Default |
+| `amsterdam` | Experimental | Experimental |
 
 ### What "support deprecated" means
 
-The current compiler documentation still lists the older targets, but marks their support as deprecated. It does **not** describe `homestead`, `tangerineWhistle`, `spuriousDragon` or `byzantium` as already removed. Deprecated targets are for legacy compatibility, not a sensible default for new contracts.
+In the 0.8.37-develop guide, a deprecated target is still listed by that compiler documentation, but is no longer recommended for new projects. This label does **not** mean the target has already been removed from that compiler.
 
-### Experimental targets
+That differs from the 0.9.0-develop breaking change for the four oldest targets: they are removed from the compiler interfaces and rejected. For older projects, check the exact compiler version before changing or upgrading the toolchain.
+
+## Experimental targets
 
 - `amsterdam` is experimental. Solidity exposes the beacon-chain slot number through `block.slotnum` or `slotnum()` in inline assembly.
-- `@future` is an experimental forward-looking target, not a named network fork.
-
-Experimental targets and features are not stable production targets. Their behavior can change between compiler releases.
+- Experimental targets and features are not stable production targets. Their behavior can change between compiler releases.
 
 ## EVM target vs. network upgrade
 
@@ -89,6 +95,7 @@ Pin the exact Solidity compiler release as well as the EVM target. The compiler 
 ## Sources
 
 - [Solidity: Setting the EVM Version to Target](https://docs.soliditylang.org/en/latest/using-the-compiler.html#setting-the-evm-version-to-target)
+- [Solidity 0.9.0 breaking changes](https://docs.soliditylang.org/en/latest/090-breaking-changes.html)
 - [Ethereum fork timeline](https://ethereum.org/ethereum-forks/)
 - [EIP-3855: PUSH0 instruction](https://eips.ethereum.org/EIPS/eip-3855)
 - [EIP-7939: Count leading zeros (CLZ) opcode](https://eips.ethereum.org/EIPS/eip-7939)
