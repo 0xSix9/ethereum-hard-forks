@@ -12,7 +12,7 @@ The Ethereum Foundation's December 1 announcement confirms the Sepolia and Hoodi
 
 ## In plain words
 
-This is the next upgrade and it is **not on mainnet yet**. For app developers the biggest change is price: creating new data on Ethereum is planned to cost much more. Code or bots that use fixed gas numbers may stop working.
+This upgrade is **not on mainnet yet**. One major proposed change for application developers is a separate way to account for the cost of creating new state, alongside execution gas. That does not mean every operation simply gets a higher gas price, but it does mean gas-sensitive code, relayers and bots may need to revisit fixed gas assumptions and uses of `gasleft()`.
 
 ## Headline features
 
